@@ -92,6 +92,19 @@ export const achievementsData: AchievementsData = {
 
   hackathons: [
     {
+      id: "codeathon-5",
+      title: "CODEATHON 5.O",
+      recognition: "3rd Position",
+      year: 2026,
+      organizer: "ABES Institute of Technology",
+      description:
+        "Secured 3rd position for building SentinelAI, an autonomous operational AI platform for e-commerce reliability, causal incident root-cause analysis, and human-approved remediation.",
+      relatedProject: {
+        name: "SentinelAI",
+        slug: "sentinel-ai",
+      },
+    },
+    {
       id: "iqoo-hackathon",
       title: "IQOO Hackathon",
       recognition: "Finalist",

@@ -211,7 +211,7 @@ export function AchievementsSection() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {hackathons.map((event, idx) => (
               <Reveal key={event.id} delayMs={150 + idx * 80}>
                 <div className="border border-border bg-background-elevated p-6 flex flex-col justify-between space-y-4 hover:border-border/90 transition-all duration-300 h-full">

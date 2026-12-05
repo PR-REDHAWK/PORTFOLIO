@@ -17,20 +17,33 @@ export function ShrineHero() {
       return;
     }
 
+    let isAutoScrolling = false;
+
     const handleScroll = () => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const containerHeight = containerRef.current.offsetHeight;
       const windowHeight = window.innerHeight || 800;
       
-      // Total scrollable track inside container = containerHeight - windowHeight
       const maxScroll = containerHeight - windowHeight;
       if (maxScroll <= 0) return;
 
-      // Distance scrolled through this container
       const scrolled = -rect.top;
       const progress = Math.min(1, Math.max(0, scrolled / maxScroll));
       setZoomProgress(progress);
+
+      // When user scrolls forward past 35% of the hero runway,
+      // snap/smooth-scroll them straight to the About section
+      if (progress > 0.35 && progress < 0.98 && !isAutoScrolling) {
+        const aboutEl = document.getElementById("about");
+        if (aboutEl) {
+          isAutoScrolling = true;
+          aboutEl.scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => {
+            isAutoScrolling = false;
+          }, 800);
+        }
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -45,42 +58,37 @@ export function ShrineHero() {
     }
   }, []);
 
-  // 1. Shrine Zoom: Scale from 1.0 up to 2.4 focused on the gate (50% 46%)
-  const imageScale = 1 + zoomProgress * 1.4;
-  
-  // 2. Typography: fades out and lifts upwards in the first 40% of the scroll
-  const textOpacity = Math.max(0, 1 - zoomProgress * 2.5);
-  const textTranslateY = zoomProgress * -60;
+  // 1. Zoom calculation: scales from 1.0 up to 1.8 toward the gate
+  const imageScale = 1 + zoomProgress * 0.8;
 
-  // 3. Scroll indicator fades away immediately in the first 20%
-  const indicatorOpacity = Math.max(0, 1 - zoomProgress * 5);
+  // 2. Opacity of the hero artwork
+  const heroOpacity = Math.max(0.4, 1 - zoomProgress * 0.6);
 
-  // 4. Smooth black transition overlay: begins after 55% zoom and completes at 100%
-  const transitionOverlayOpacity = Math.min(1, Math.max(0, (zoomProgress - 0.55) / 0.45));
+  // 3. Text dissolves gracefully
+  const textOpacity = Math.max(0, 1 - zoomProgress * 2.2);
+  const textTranslateY = zoomProgress * -40;
 
-  // 5. Subtle crimson threshold flare in the middle phase (35% -> 80%)
-  const crimsonFlareOpacity =
-    zoomProgress > 0.35 && zoomProgress < 0.95
-      ? Math.sin(((zoomProgress - 0.35) / 0.6) * Math.PI) * 0.4
-      : 0;
+  // 4. Scroll indicator fades away immediately
+  const indicatorOpacity = Math.max(0, 1 - zoomProgress * 3.5);
 
   return (
     <div
       ref={containerRef}
       id="hero"
-      className="relative w-full h-[180vh] bg-background"
+      className="relative w-full h-[120vh] bg-background"
     >
       {/* Sticky Fullscreen Viewport Scene */}
       <section
         aria-label="Malevolent Shrine Hero"
         className="sticky top-0 w-full h-[100svh] min-h-[600px] flex flex-col justify-between items-center overflow-hidden bg-background select-none"
       >
-        {/* Background Shrine Image Container with Zoom origin at gateway */}
+        {/* Background Shrine Image Container */}
         <div
           className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden will-change-transform"
           style={{
             transform: `scale(${imageScale})`,
             transformOrigin: "50% 46%",
+            opacity: heroOpacity,
           }}
         >
           {!imageError ? (
@@ -111,28 +119,21 @@ export function ShrineHero() {
           style={{
             background: `
               linear-gradient(to right, rgba(16, 17, 16, 0.85) 0%, transparent 15%, transparent 85%, rgba(16, 17, 16, 0.85) 100%),
-              linear-gradient(to bottom, rgba(16, 17, 16, 0.7) 0%, rgba(16, 17, 16, 0.25) 25%, rgba(16, 17, 16, 0.4) 60%, rgba(16, 17, 16, 0.95) 90%, #101110 100%),
-              radial-gradient(ellipse at 50% 50%, rgba(16, 17, 16, 0.2) 0%, rgba(16, 17, 16, 0.5) 75%, rgba(16, 17, 16, 0.95) 100%)
+              linear-gradient(to bottom, rgba(16, 17, 16, 0.7) 0%, rgba(16, 17, 16, 0.2) 25%, rgba(16, 17, 16, 0.4) 65%, rgba(16, 17, 16, 0.95) 92%, #101110 100%),
+              radial-gradient(ellipse at 50% 50%, rgba(16, 17, 16, 0.15) 0%, rgba(16, 17, 16, 0.5) 75%, rgba(16, 17, 16, 0.95) 100%)
             `,
           }}
           aria-hidden="true"
         />
 
-        {/* Ambient Crimson Center Core Flare & Mid-Zoom Threshold Glow */}
+        {/* Ambient Crimson Center Core Flare */}
         <div
-          className="absolute inset-0 pointer-events-none z-11 transition-opacity duration-75"
+          className="absolute inset-0 pointer-events-none z-11"
           style={{
-            opacity: 0.15 + crimsonFlareOpacity,
+            opacity: 0.15 + zoomProgress * 0.1,
             background:
-              "radial-gradient(circle at 50% 46%, rgba(185, 28, 44, 0.6) 0%, rgba(59, 16, 22, 0.4) 40%, transparent 70%)",
+              "radial-gradient(circle at 50% 46%, rgba(185, 28, 44, 0.35) 0%, rgba(59, 16, 22, 0.2) 45%, transparent 70%)",
           }}
-          aria-hidden="true"
-        />
-
-        {/* Deep Black Transition Overlay: seamlessly fades into #101110 as zoom finishes */}
-        <div
-          className="absolute inset-0 pointer-events-none z-12 bg-background transition-opacity duration-75"
-          style={{ opacity: transitionOverlayOpacity }}
           aria-hidden="true"
         />
 
