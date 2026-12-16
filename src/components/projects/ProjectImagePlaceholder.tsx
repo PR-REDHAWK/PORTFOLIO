@@ -20,9 +20,9 @@ export function ProjectImagePlaceholder({
   if (src) {
     return (
       <figure
-        className={`relative overflow-hidden border border-gallery-gold/25 bg-[#110f0c]/95 flex flex-col shadow-[0_14px_40px_rgba(0,0,0,0.45)] ${className}`}
+        className={`relative overflow-hidden border border-[#d3ac64]/30 bg-[#0e0b08]/60 backdrop-blur-[2px] flex flex-col shadow-[0_22px_55px_rgba(0,0,0,0.6)] ${className}`}
       >
-        <div className="relative w-full bg-[#0d0b09] flex items-center justify-center overflow-hidden">
+        <div className="relative w-full bg-[#0d0b09]/90 flex items-center justify-center overflow-hidden">
           <Image
             src={src}
             alt={alt}
@@ -34,7 +34,7 @@ export function ProjectImagePlaceholder({
           />
         </div>
         {caption && (
-          <figcaption className="px-4 py-3 bg-[#14110d]/95 border-t border-gallery-gold/18 text-[11px] font-mono text-gallery-stone/85 leading-relaxed">
+          <figcaption className="px-4 py-3 bg-gradient-to-t from-[#0d0a07]/90 via-[#120e0a]/78 to-[#120e0a]/65 border-t border-[#d3ac64]/22 text-[11px] font-mono text-[#e6dcc8]/85 leading-relaxed">
             {caption}
           </figcaption>
         )}
@@ -44,7 +44,7 @@ export function ProjectImagePlaceholder({
 
   return (
     <div
-      className={`relative overflow-hidden border border-gallery-gold/25 bg-[#15120e] aspect-16/9 flex flex-col justify-between p-6 sm:p-8 select-none transition-colors ${className}`}
+      className={`relative overflow-hidden border border-[#d3ac64]/28 bg-[#120f0b]/65 backdrop-blur-[3px] aspect-16/9 flex flex-col justify-between p-6 sm:p-8 select-none transition-colors shadow-[0_18px_45px_rgba(0,0,0,0.5)] ${className}`}
     >
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
