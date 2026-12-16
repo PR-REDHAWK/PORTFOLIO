@@ -109,11 +109,14 @@ function FlagshipFolio({ project }: { project: Project }) {
           <div className="flex flex-wrap items-center gap-5 pt-3 border-t border-[#d3ac64]/20">
             <Link
               href={`/projects/${project.slug}`}
-              className="group/cta font-mono text-xs uppercase tracking-[0.18em] px-5 py-2.5 bg-[#d3ac64] text-[#14110c] font-medium hover:bg-[#f5efe3] transition-colors inline-flex items-center gap-2 rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#f5efe3] shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+              className="group/cta gallery-btn-primary font-mono text-xs uppercase tracking-[0.18em] px-5 py-2.5 font-medium inline-flex items-center gap-2.5 rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#d3ac64]"
             >
+              <span className="text-[#d3ac64] text-[9px]" aria-hidden="true">
+                ◆
+              </span>
               <span>Inspect Case Study</span>
               <span
-                className="transition-transform duration-200 group-hover/cta:translate-x-0.5"
+                className="text-[#d3ac64] transition-transform duration-200 group-hover/cta:translate-x-0.5"
                 aria-hidden="true"
               >
                 →
@@ -304,7 +307,7 @@ function SupportingFolio({
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#d3ac64]/20">
             <Link
               href={`/projects/${project.slug}`}
-              className="group/btn inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#f5efe3] hover:text-[#d3ac64] transition-colors py-1 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]"
+              className="group/btn gallery-btn-secondary inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] px-4 py-2 rounded-[1px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64]"
             >
               <span>Read Case Study</span>
               <span
@@ -427,20 +430,25 @@ export function DiscoverySection() {
             <div
               role="tablist"
               aria-label="Select project folio view"
-              className="flex flex-wrap items-center gap-4 border-b border-[#d3ac64]/30 pb-2 px-3 pt-2 bg-[#120e0a]/45 backdrop-blur-[2px] shrink-0"
+              className="flex flex-wrap items-center gap-5 border-b border-[#d3ac64]/28 pb-2.5 shrink-0"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={focusedIndex === null}
                 onClick={() => setFocusedIndex(null)}
-                className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2 -mb-[9px] transition-colors cursor-pointer border-b-2 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] ${
+                className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2.5 -mb-[11px] transition-colors cursor-pointer border-b-2 inline-flex items-center gap-1.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] ${
                   focusedIndex === null
                     ? "text-[#f5efe3] border-[#d3ac64]"
                     : "text-[#e6dcc8]/75 border-transparent hover:text-[#f5efe3]"
                 }`}
               >
-                All Folios
+                {focusedIndex === null && (
+                  <span className="text-[#d3ac64] text-[8px]" aria-hidden="true">
+                    ◆
+                  </span>
+                )}
+                <span>All Folios</span>
               </button>
 
               {projectsData.map((project, idx) => {
@@ -452,13 +460,20 @@ export function DiscoverySection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setFocusedIndex(idx)}
-                    className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2 -mb-[9px] transition-colors cursor-pointer border-b-2 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] ${
+                    className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2.5 -mb-[11px] transition-colors cursor-pointer border-b-2 inline-flex items-center gap-1.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] ${
                       isActive
                         ? "text-[#f5efe3] border-[#d3ac64]"
                         : "text-[#e6dcc8]/75 border-transparent hover:text-[#f5efe3]"
                     }`}
                   >
-                    {ROMAN_NUMERALS[idx]} · {project.title}
+                    {isActive && (
+                      <span className="text-[#d3ac64] text-[8px]" aria-hidden="true">
+                        ◆
+                      </span>
+                    )}
+                    <span>
+                      {ROMAN_NUMERALS[idx]} · {project.title}
+                    </span>
                   </button>
                 );
               })}
@@ -480,7 +495,7 @@ export function DiscoverySection() {
             )}
 
             {/* Previous / Next Folio Controls */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#120e0a]/55 backdrop-blur-xs border-y border-[#d3ac64]/25 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <div className="flex flex-wrap items-center justify-between gap-3 py-4 border-y border-[#d3ac64]/25 font-mono text-[11px] uppercase tracking-[0.16em]">
               <button
                 type="button"
                 onClick={() =>
@@ -489,14 +504,14 @@ export function DiscoverySection() {
                       projectsData.length
                   )
                 }
-                className="text-[#e6dcc8] hover:text-[#d3ac64] transition-colors cursor-pointer"
+                className="gallery-btn-secondary px-4 py-2 rounded-[1px] cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64]"
               >
-                ← Previous Folio
+                <span>← Previous Folio</span>
               </button>
               <button
                 type="button"
                 onClick={() => setFocusedIndex(null)}
-                className="text-[#d3ac64] hover:text-[#f5efe3] transition-colors cursor-pointer"
+                className="text-[#d3ac64] hover:text-[#f5efe3] transition-colors cursor-pointer drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]"
               >
                 View Complete Sequence
               </button>
@@ -505,9 +520,9 @@ export function DiscoverySection() {
                 onClick={() =>
                   setFocusedIndex((focusedIndex + 1) % projectsData.length)
                 }
-                className="text-[#e6dcc8] hover:text-[#d3ac64] transition-colors cursor-pointer"
+                className="gallery-btn-secondary px-4 py-2 rounded-[1px] cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64]"
               >
-                Next Folio →
+                <span>Next Folio →</span>
               </button>
             </div>
           </div>

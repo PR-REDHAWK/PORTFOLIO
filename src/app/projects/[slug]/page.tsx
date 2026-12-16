@@ -146,17 +146,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 aria-hidden="true"
               />
 
-              {/* Action Links — Clean editorial gallery actions */}
-              <div className="relative z-10 flex flex-wrap items-center gap-6 pt-2">
+              {/* Action Links — Blended atelier gallery buttons */}
+              <div className="relative z-10 flex flex-wrap items-center gap-4 pt-2">
                 {project.links.live && (
                   <a
                     href={project.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs uppercase tracking-[0.18em] px-5 py-2.5 bg-[#d3ac64] text-[#14110c] font-medium hover:bg-[#f5efe3] transition-colors flex items-center gap-2 rounded-[1px] shadow-[0_8px_24px_rgba(0,0,0,0.5)] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#f5efe3]"
+                    className="group gallery-btn-primary font-mono text-xs uppercase tracking-[0.18em] px-5 py-2.5 font-medium flex items-center gap-2.5 rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#d3ac64]"
                   >
+                    <span className="text-[#d3ac64] text-[9px]" aria-hidden="true">
+                      ◆
+                    </span>
                     <span>Live Application</span>
-                    <span aria-hidden="true">↗</span>
+                    <span
+                      className="text-[#d3ac64] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
                   </a>
                 )}
 
@@ -165,10 +173,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     href={project.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs uppercase tracking-[0.18em] text-[#f5efe3] hover:text-[#d3ac64] transition-colors border-b border-[#d3ac64]/65 hover:border-[#d3ac64] pb-1 flex items-center gap-2 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64]"
+                    className="group gallery-btn-secondary font-mono text-xs uppercase tracking-[0.18em] px-4 py-2.5 flex items-center gap-2 rounded-[1px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64]"
                   >
                     <span>GitHub Repository</span>
-                    <span aria-hidden="true">↗</span>
+                    <span
+                      className="text-[#d3ac64] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
                   </a>
                 )}
 
@@ -177,10 +190,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     href={project.links.docs}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs uppercase tracking-[0.18em] text-[#e6dcc8] hover:text-[#d3ac64] transition-colors border-b border-[#d3ac64]/35 hover:border-[#d3ac64] pb-1 flex items-center gap-2 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64]"
+                    className="group gallery-btn-secondary font-mono text-xs uppercase tracking-[0.18em] px-4 py-2.5 flex items-center gap-2 rounded-[1px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64]"
                   >
                     <span>Interactive API Docs</span>
-                    <span aria-hidden="true">↗</span>
+                    <span
+                      className="text-[#d3ac64] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
                   </a>
                 )}
 

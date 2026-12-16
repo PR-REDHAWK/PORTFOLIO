@@ -166,10 +166,15 @@ export function Header() {
               <a
                 href={siteConfig.contact.resume.path}
                 download="Priyanshu_Panwar_Resume.pdf"
-                className="font-mono text-[11px] tracking-[0.18em] uppercase px-3.5 py-1.5 border border-gallery-gold/40 bg-[#0d0b09]/45 backdrop-blur-[2px] text-gallery-ivory hover:bg-gallery-gold hover:text-gallery-obsidian hover:border-gallery-gold transition-all duration-200 flex items-center gap-1.5 rounded-[1px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+                className="group gallery-btn-secondary font-mono text-[11px] tracking-[0.18em] uppercase px-3.5 py-1.5 flex items-center gap-1.5 rounded-[1px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
               >
                 <span>Resume</span>
-                <span aria-hidden="true">↓</span>
+                <span
+                  className="text-gallery-gold transition-transform duration-300 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                >
+                  ↓
+                </span>
               </a>
             ) : (
               <button
@@ -280,10 +285,15 @@ export function Header() {
               <a
                 href={siteConfig.contact.resume.path}
                 download="Priyanshu_Panwar_Resume.pdf"
-                className="w-full font-mono text-xs tracking-[0.18em] uppercase py-3 border border-gallery-gold bg-gallery-gold text-gallery-obsidian font-medium flex items-center justify-center gap-2 rounded-[1px]"
+                className="w-full gallery-btn-primary font-mono text-xs tracking-[0.18em] uppercase py-3 font-medium flex items-center justify-center gap-2 rounded-[1px]"
               >
+                <span className="text-gallery-gold text-[9px]" aria-hidden="true">
+                  ◆
+                </span>
                 <span>Download Resume (PDF)</span>
-                <span aria-hidden="true">↓</span>
+                <span className="text-gallery-gold" aria-hidden="true">
+                  ↓
+                </span>
               </a>
             )}
             <div className="flex items-center justify-between text-[11px] font-mono text-gallery-stone/70">

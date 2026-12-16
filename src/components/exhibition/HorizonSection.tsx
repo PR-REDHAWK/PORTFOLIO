@@ -165,10 +165,18 @@ export function HorizonSection() {
                   <a
                     href={contact.resume.path}
                     download="Priyanshu_Panwar_Resume.pdf"
-                    className="font-mono text-xs uppercase tracking-[0.18em] px-5 py-3 bg-[#e2be67] hover:bg-[#f3f1ea] text-[#08101e] font-semibold transition-colors inline-flex items-center justify-center gap-2 rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#f3f1ea] shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+                    className="group gallery-btn-primary gallery-btn-midnight font-mono text-xs uppercase tracking-[0.18em] px-5 py-3 font-medium inline-flex items-center justify-center gap-2.5 rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#e2be67]"
                   >
+                    <span className="text-[#e2be67] text-[9px]" aria-hidden="true">
+                      ◆
+                    </span>
                     <span>Download Resume (PDF)</span>
-                    <span aria-hidden="true">↓</span>
+                    <span
+                      className="text-[#e2be67] transition-transform duration-300 group-hover:translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      ↓
+                    </span>
                   </a>
                 ) : (
                   <div className="p-3 bg-[#070e1b]/65 border border-[#e2be67]/25 flex items-center justify-between text-xs font-mono">

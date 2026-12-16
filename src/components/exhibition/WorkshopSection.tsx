@@ -70,12 +70,12 @@ export function WorkshopSection() {
             </div>
           </Reveal>
 
-          {/* Underlined Wing Filter Tabs */}
+          {/* Underlined Wing Filter Tabs — Unboxed feathered rail */}
           <Reveal delayMs={100}>
             <div
               role="tablist"
               aria-label="Filter technology exhibits"
-              className="flex flex-wrap items-center gap-5 border-b border-[#cca766]/30 pb-2 px-3 pt-2 bg-[#120e0a]/45 backdrop-blur-[2px] shrink-0"
+              className="flex flex-wrap items-center gap-5 border-b border-[#cca766]/28 pb-2.5 shrink-0"
             >
               {(
                 [
@@ -92,13 +92,18 @@ export function WorkshopSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedFilter(tab.id)}
-                    className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2 -mb-[9px] transition-colors cursor-pointer border-b-2 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#cca766] ${
+                    className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2.5 -mb-[11px] transition-all cursor-pointer border-b-2 inline-flex items-center gap-1.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#cca766] ${
                       isActive
                         ? "text-[#f4eee3] border-[#cca766]"
                         : "text-[#e5dbc6]/75 border-transparent hover:text-[#f4eee3]"
                     }`}
                   >
-                    {tab.label}
+                    {isActive && (
+                      <span className="text-[#cca766] text-[8px]" aria-hidden="true">
+                        ◆
+                      </span>
+                    )}
+                    <span>{tab.label}</span>
                   </button>
                 );
               })}

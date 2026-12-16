@@ -129,9 +129,9 @@ export function ContactForm() {
             <button
               type="button"
               onClick={() => setSubmittedDirectly(false)}
-              className="font-mono text-xs uppercase tracking-[0.16em] text-[#ced8ea] hover:text-[#e2be67] transition-colors pt-2 underline underline-offset-4 cursor-pointer"
+              className="gallery-btn-secondary gallery-btn-midnight font-mono text-xs uppercase tracking-[0.16em] px-4 py-2 rounded-[1px] cursor-pointer"
             >
-              ← Modify or Resend Message
+              <span>← Modify or Resend Message</span>
             </button>
           </div>
         ) : (
@@ -263,10 +263,18 @@ export function ContactForm() {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full font-mono text-xs uppercase tracking-[0.2em] py-3.5 px-6 bg-[#e2be67] hover:bg-[#f3f1ea] text-[#08101e] font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#f3f1ea] rounded-[1px] shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+              className="group w-full gallery-btn-primary gallery-btn-midnight font-mono text-xs uppercase tracking-[0.2em] py-3.5 px-6 font-medium flex items-center justify-center gap-2.5 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#e2be67] rounded-[1px]"
             >
+              <span className="text-[#e2be67] text-[9px]" aria-hidden="true">
+                ◆
+              </span>
               <span>Send Inquiry</span>
-              <span aria-hidden="true">→</span>
+              <span
+                className="text-[#e2be67] transition-transform duration-300 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                →
+              </span>
             </button>
           </form>
         )}

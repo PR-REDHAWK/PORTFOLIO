@@ -68,11 +68,14 @@ export function BeginningSection() {
             <button
               type="button"
               onClick={() => scrollToChapter("explorer")}
-              className="group font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase px-6 py-3.5 bg-gallery-gold text-gallery-obsidian font-medium hover:bg-gallery-ivory transition-colors duration-300 flex items-center gap-2.5 cursor-pointer rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-gallery-ivory shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+              className="group gallery-btn-primary font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase px-6 py-3.5 font-medium flex items-center gap-2.5 cursor-pointer rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-gallery-gold"
             >
+              <span className="text-gallery-gold text-[9px]" aria-hidden="true">
+                ◆
+              </span>
               <span>Explore My Journey</span>
               <span
-                className="transition-transform duration-300 group-hover:translate-y-0.5"
+                className="text-gallery-gold transition-transform duration-300 group-hover:translate-y-0.5"
                 aria-hidden="true"
               >
                 ↓
@@ -82,7 +85,7 @@ export function BeginningSection() {
             <button
               type="button"
               onClick={() => scrollToChapter("discovery")}
-              className="group font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase px-6 py-3.5 border border-gallery-gold/55 bg-gallery-obsidian/45 backdrop-blur-xs text-gallery-ivory hover:border-gallery-gold hover:bg-gallery-obsidian/75 transition-all duration-300 flex items-center gap-2.5 cursor-pointer rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-gallery-gold"
+              className="group gallery-btn-secondary font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase px-6 py-3.5 flex items-center gap-2.5 cursor-pointer rounded-[1px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-gallery-gold"
             >
               <span>View My Work</span>
               <span
