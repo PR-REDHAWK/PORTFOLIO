@@ -89,176 +89,188 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-[#091222]/82 backdrop-blur-sm border border-[#e2be67]/25 border-t-2 border-t-[#e2be67]/65 p-6 sm:p-8 shadow-[0_20px_54px_rgba(0,0,0,0.5)] relative">
-      {/* Top Header Label */}
-      <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#e2be67]/15">
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#e2be67] flex items-center gap-2">
-          <span className="text-[9px]" aria-hidden="true">
-            ◆
+    <div className="relative py-4 sm:py-6 border-t border-[#e2be67]/35">
+      {/* Feathered midnight gradient strictly behind form elements */}
+      <div
+        className="absolute -inset-6 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 50%, rgba(7, 13, 25, 0.80) 0%, rgba(7, 13, 25, 0.50) 60%, transparent 92%)",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10">
+        {/* Top Header Label */}
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#e2be67]/20">
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#e2be67] flex items-center gap-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+            <span className="text-[9px]" aria-hidden="true">
+              ◆
+            </span>
+            Direct Correspondence
           </span>
-          Direct Correspondence
-        </span>
-        <span className="font-mono text-[10px] text-[#c0cde0]/65 uppercase tracking-[0.14em]">
-          Mailto Dispatch
-        </span>
-      </div>
-
-      {submittedDirectly ? (
-        <div className="p-6 bg-[#070e1b]/90 border border-[#e2be67]/30 space-y-4 text-left">
-          <div className="flex items-center gap-2 text-[#e2be67] font-mono text-xs uppercase tracking-[0.16em]">
-            <span aria-hidden="true">◆</span>
-            <span>Mail Client Prepared</span>
-          </div>
-          <p className="text-sm text-[#f3f1ea] font-light leading-relaxed">
-            Your system email client has been prepared with your message payload. If your client didn&apos;t open automatically, you can write directly to:
-          </p>
-          <div className="p-3 bg-[#0c1629] border border-[#e2be67]/25 font-mono text-xs text-[#e2be67] select-all break-all">
-            {siteConfig.contact.email}
-          </div>
-          <button
-            type="button"
-            onClick={() => setSubmittedDirectly(false)}
-            className="font-mono text-xs uppercase tracking-[0.16em] text-[#c0cde0] hover:text-[#e2be67] transition-colors pt-2 underline underline-offset-4 cursor-pointer"
-          >
-            ← Modify or Resend Message
-          </button>
+          <span className="font-mono text-[10px] text-[#ced8ea]/75 uppercase tracking-[0.14em]">
+            Mailto Dispatch
+          </span>
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          {/* Transparent Mailto Notice */}
-          <div className="p-3 bg-[#070e1b]/75 border border-[#e2be67]/18 text-[11px] font-mono text-[#c0cde0]/85 flex items-start gap-2.5">
-            <span className="text-[#e2be67]" aria-hidden="true">
-              ℹ
-            </span>
-            <span>
-              Submitting opens your native email client with pre-filled headers addressed to{" "}
-              <span className="text-[#f3f1ea]">{siteConfig.contact.email}</span>.
-            </span>
-          </div>
 
-          {/* Name & Email Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {submittedDirectly ? (
+          <div className="p-6 bg-[#070e1b]/75 backdrop-blur-xs border border-[#e2be67]/35 space-y-4 text-left">
+            <div className="flex items-center gap-2 text-[#e2be67] font-mono text-xs uppercase tracking-[0.16em]">
+              <span aria-hidden="true">◆</span>
+              <span>Mail Client Prepared</span>
+            </div>
+            <p className="text-sm text-[#f3f1ea] font-light leading-relaxed">
+              Your system email client has been prepared with your message payload. If your client didn&apos;t open automatically, you can write directly to:
+            </p>
+            <div className="p-3 bg-[#0c1629]/80 border border-[#e2be67]/30 font-mono text-xs text-[#e2be67] select-all break-all">
+              {siteConfig.contact.email}
+            </div>
+            <button
+              type="button"
+              onClick={() => setSubmittedDirectly(false)}
+              className="font-mono text-xs uppercase tracking-[0.16em] text-[#ced8ea] hover:text-[#e2be67] transition-colors pt-2 underline underline-offset-4 cursor-pointer"
+            >
+              ← Modify or Resend Message
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            {/* Transparent Mailto Notice */}
+            <div className="p-3 bg-[#070e1b]/55 backdrop-blur-[2px] border border-[#e2be67]/22 text-[11px] font-mono text-[#dbe4f2]/90 flex items-start gap-2.5">
+              <span className="text-[#e2be67]" aria-hidden="true">
+                ℹ
+              </span>
+              <span>
+                Submitting opens your native email client with pre-filled headers addressed to{" "}
+                <span className="text-[#f3f1ea]">{siteConfig.contact.email}</span>.
+              </span>
+            </div>
+
+            {/* Name & Email Row */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5 text-left">
+                <label
+                  htmlFor="contact-name"
+                  className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#e6edf7] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]"
+                >
+                  Name <span className="text-[#e2be67]">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Your full name"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                  className={`w-full px-3.5 py-2.5 bg-[#070e1b]/65 backdrop-blur-[2px] border text-sm text-[#f3f1ea] placeholder:text-[#ced8ea]/45 focus:outline-hidden focus:border-[#e2be67] transition-colors rounded-[1px] ${
+                    errors.name ? "border-[#e2be67]" : "border-[#e2be67]/30"
+                  }`}
+                />
+                {errors.name && (
+                  <p id="name-error" className="font-mono text-[11px] text-[#e2be67]">
+                    {errors.name}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-1.5 text-left">
+                <label
+                  htmlFor="contact-email"
+                  className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#e6edf7] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]"
+                >
+                  Email <span className="text-[#e2be67]">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="your.email@example.com"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "email-error" : undefined}
+                  className={`w-full px-3.5 py-2.5 bg-[#070e1b]/65 backdrop-blur-[2px] border text-sm text-[#f3f1ea] placeholder:text-[#ced8ea]/45 focus:outline-hidden focus:border-[#e2be67] transition-colors rounded-[1px] ${
+                    errors.email ? "border-[#e2be67]" : "border-[#e2be67]/30"
+                  }`}
+                />
+                {errors.email && (
+                  <p id="email-error" className="font-mono text-[11px] text-[#e2be67]">
+                    {errors.email}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Subject */}
             <div className="space-y-1.5 text-left">
               <label
-                htmlFor="contact-name"
-                className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#c0cde0]"
+                htmlFor="contact-subject"
+                className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#e6edf7] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]"
               >
-                Name <span className="text-[#e2be67]">*</span>
+                Subject <span className="text-[#e2be67]">*</span>
               </label>
               <input
                 type="text"
-                id="contact-name"
-                name="name"
-                value={formData.name}
+                id="contact-subject"
+                name="subject"
+                value={formData.subject}
                 onChange={handleChange}
-                placeholder="Your full name"
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? "name-error" : undefined}
-                className={`w-full px-3.5 py-2.5 bg-[#070e1b]/90 border text-sm text-[#f3f1ea] placeholder:text-[#c0cde0]/40 focus:outline-hidden focus:border-[#e2be67] transition-colors rounded-[1px] ${
-                  errors.name ? "border-[#e2be67]" : "border-[#e2be67]/25"
+                placeholder="Project Collaboration / Engineering Opportunity"
+                aria-invalid={Boolean(errors.subject)}
+                aria-describedby={errors.subject ? "subject-error" : undefined}
+                className={`w-full px-3.5 py-2.5 bg-[#070e1b]/65 backdrop-blur-[2px] border text-sm text-[#f3f1ea] placeholder:text-[#ced8ea]/45 focus:outline-hidden focus:border-[#e2be67] transition-colors rounded-[1px] ${
+                  errors.subject ? "border-[#e2be67]" : "border-[#e2be67]/30"
                 }`}
               />
-              {errors.name && (
-                <p id="name-error" className="font-mono text-[11px] text-[#e2be67]">
-                  {errors.name}
+              {errors.subject && (
+                <p id="subject-error" className="font-mono text-[11px] text-[#e2be67]">
+                  {errors.subject}
                 </p>
               )}
             </div>
 
+            {/* Message */}
             <div className="space-y-1.5 text-left">
               <label
-                htmlFor="contact-email"
-                className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#c0cde0]"
+                htmlFor="contact-message"
+                className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#e6edf7] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]"
               >
-                Email <span className="text-[#e2be67]">*</span>
+                Message <span className="text-[#e2be67]">*</span>
               </label>
-              <input
-                type="email"
-                id="contact-email"
-                name="email"
-                value={formData.email}
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                value={formData.message}
                 onChange={handleChange}
-                placeholder="your.email@example.com"
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? "email-error" : undefined}
-                className={`w-full px-3.5 py-2.5 bg-[#070e1b]/90 border text-sm text-[#f3f1ea] placeholder:text-[#c0cde0]/40 focus:outline-hidden focus:border-[#e2be67] transition-colors rounded-[1px] ${
-                  errors.email ? "border-[#e2be67]" : "border-[#e2be67]/25"
+                placeholder="Tell me about what we could build together..."
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? "message-error" : undefined}
+                className={`w-full px-3.5 py-2.5 bg-[#070e1b]/65 backdrop-blur-[2px] border text-sm text-[#f3f1ea] placeholder:text-[#ced8ea]/45 focus:outline-hidden focus:border-[#e2be67] transition-colors resize-y rounded-[1px] ${
+                  errors.message ? "border-[#e2be67]" : "border-[#e2be67]/30"
                 }`}
               />
-              {errors.email && (
-                <p id="email-error" className="font-mono text-[11px] text-[#e2be67]">
-                  {errors.email}
+              {errors.message && (
+                <p id="message-error" className="font-mono text-[11px] text-[#e2be67]">
+                  {errors.message}
                 </p>
               )}
             </div>
-          </div>
 
-          {/* Subject */}
-          <div className="space-y-1.5 text-left">
-            <label
-              htmlFor="contact-subject"
-              className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#c0cde0]"
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="w-full font-mono text-xs uppercase tracking-[0.2em] py-3.5 px-6 bg-[#e2be67] hover:bg-[#f3f1ea] text-[#08101e] font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#f3f1ea] rounded-[1px] shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
             >
-              Subject <span className="text-[#e2be67]">*</span>
-            </label>
-            <input
-              type="text"
-              id="contact-subject"
-              name="subject"
-              value={formData.subject}
-              onChange={handleChange}
-              placeholder="Project Collaboration / Engineering Opportunity"
-              aria-invalid={Boolean(errors.subject)}
-              aria-describedby={errors.subject ? "subject-error" : undefined}
-              className={`w-full px-3.5 py-2.5 bg-[#070e1b]/90 border text-sm text-[#f3f1ea] placeholder:text-[#c0cde0]/40 focus:outline-hidden focus:border-[#e2be67] transition-colors rounded-[1px] ${
-                errors.subject ? "border-[#e2be67]" : "border-[#e2be67]/25"
-              }`}
-            />
-            {errors.subject && (
-              <p id="subject-error" className="font-mono text-[11px] text-[#e2be67]">
-                {errors.subject}
-              </p>
-            )}
-          </div>
-
-          {/* Message */}
-          <div className="space-y-1.5 text-left">
-            <label
-              htmlFor="contact-message"
-              className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#c0cde0]"
-            >
-              Message <span className="text-[#e2be67]">*</span>
-            </label>
-            <textarea
-              id="contact-message"
-              name="message"
-              rows={5}
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Tell me about what we could build together..."
-              aria-invalid={Boolean(errors.message)}
-              aria-describedby={errors.message ? "message-error" : undefined}
-              className={`w-full px-3.5 py-2.5 bg-[#070e1b]/90 border text-sm text-[#f3f1ea] placeholder:text-[#c0cde0]/40 focus:outline-hidden focus:border-[#e2be67] transition-colors resize-y rounded-[1px] ${
-                errors.message ? "border-[#e2be67]" : "border-[#e2be67]/25"
-              }`}
-            />
-            {errors.message && (
-              <p id="message-error" className="font-mono text-[11px] text-[#e2be67]">
-                {errors.message}
-              </p>
-            )}
-          </div>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            className="w-full font-mono text-xs uppercase tracking-[0.2em] py-3.5 px-6 bg-[#e2be67] hover:bg-[#f3f1ea] text-[#08101e] font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#f3f1ea] rounded-[1px]"
-          >
-            <span>Send Inquiry</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        </form>
-      )}
+              <span>Send Inquiry</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        )}
+      </div>
     </div>
   );
 }
