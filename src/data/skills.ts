@@ -5,11 +5,12 @@ export interface TechItem {
   category: string;
   status: TechStatus;
   description?: string;
-  projectAssociation?: string; // e.g. "SentinelAI", "Monsoon", "SecurePlay"
+  projectAssociation?: string;
 }
 
 export interface TechCategory {
   id: string;
+  roman: string;
   title: string;
   shortDescription: string;
   items: TechItem[];
@@ -24,256 +25,277 @@ export interface ExploringItem {
 export const skillsInventory: TechCategory[] = [
   {
     id: "languages",
+    roman: "I",
     title: "Programming Languages",
-    shortDescription: "Core languages for systems, algorithmic problem-solving, and applications",
+    shortDescription:
+      "Core languages used for systems, algorithmic problem-solving, and full-stack software",
     items: [
       {
         name: "C++",
         category: "languages",
         status: "demonstrated",
-        description: "Competitive programming, STL, complex algorithmic problem-solving",
-        projectAssociation: "Competitive Programming (LeetCode, CodeChef)",
-      },
-      {
-        name: "JavaScript",
-        category: "languages",
-        status: "demonstrated",
-        description: "Modern ECMAScript, asynchronous runtimes, DOM APIs",
-        projectAssociation: "SentinelAI, SecurePlay, Portfolio",
-      },
-      {
-        name: "TypeScript",
-        category: "languages",
-        status: "demonstrated",
-        description: "Strict static typing, interfaces, generic utility architecture",
-        projectAssociation: "SecurePlay, Portfolio",
+        description: "Competitive programming, STL, and algorithmic problem-solving",
+        projectAssociation: "LeetCode · CodeChef",
       },
       {
         name: "Python",
         category: "languages",
         status: "demonstrated",
-        description: "Data processing pipelines, scientific computing, ML models",
+        description: "Data pipelines, statistical modeling, and API services",
         projectAssociation: "Monsoon",
+      },
+      {
+        name: "TypeScript",
+        category: "languages",
+        status: "demonstrated",
+        description: "Strict static typing, interfaces, and resilient frontend architecture",
+        projectAssociation: "SecurePlay · Portfolio",
+      },
+      {
+        name: "JavaScript",
+        category: "languages",
+        status: "demonstrated",
+        description: "Modern ECMAScript, Node runtimes, and asynchronous event flows",
+        projectAssociation: "SentinelAI · SecurePlay",
       },
       {
         name: "SQL",
         category: "languages",
         status: "applied",
-        description: "Relational queries, schemas, and data manipulation",
+        description: "Relational schemas, structured queries, and data integrity",
       },
     ],
   },
   {
     id: "frontend",
+    roman: "II",
     title: "Frontend Development",
-    shortDescription: "Modern UI engineering, design systems, and responsive architectures",
+    shortDescription:
+      "Interactive interfaces, responsive design systems, and modern rendering architectures",
     items: [
       {
         name: "React",
         category: "frontend",
         status: "demonstrated",
-        description: "Component composition, reactive hooks, state management",
-        projectAssociation: "SentinelAI, SecurePlay, Monsoon",
+        description: "Component architecture, state hooks, and real-time views",
+        projectAssociation: "SentinelAI · SecurePlay · Monsoon",
       },
       {
         name: "Next.js",
         category: "frontend",
         status: "demonstrated",
-        description: "App Router, Server Components, static generation & optimizations",
+        description: "App Router, Server Components, static generation & image optimization",
         projectAssociation: "Portfolio",
       },
       {
         name: "Tailwind CSS",
         category: "frontend",
         status: "demonstrated",
-        description: "Design tokens, utility-first styling, v4 design engines",
-        projectAssociation: "SentinelAI, SecurePlay, Monsoon, Portfolio",
+        description: "Design tokens, responsive layouts, and custom utility theming",
+        projectAssociation: "SentinelAI · SecurePlay · Monsoon",
       },
       {
         name: "Vite",
         category: "frontend",
         status: "demonstrated",
-        description: "Blazing fast ESM bundler, dev server and build pipeline",
+        description: "Fast ESM bundling and modular frontend build pipelines",
         projectAssociation: "SecurePlay",
       },
       {
         name: "Framer Motion",
         category: "frontend",
         status: "demonstrated",
-        description: "Declarative UI transitions and component animations",
+        description: "Declarative component motion and interactive state transitions",
         projectAssociation: "SecurePlay",
       },
       {
         name: "HTML5",
         category: "frontend",
         status: "demonstrated",
-        description: "Semantic document architecture, accessibility standards",
+        description: "Semantic document structure and accessible landmarks",
       },
       {
         name: "CSS3",
         category: "frontend",
         status: "demonstrated",
-        description: "Modern CSS layout models, CSS variables, and responsive design",
+        description: "Grid, flexbox, custom properties, and hardware-accelerated transitions",
       },
     ],
   },
   {
     id: "backend",
+    roman: "III",
     title: "Backend Development",
-    shortDescription: "Event-driven services, microservice architectures, and robust APIs",
+    shortDescription:
+      "API contracts, event-driven streams, and microservice coordination",
     items: [
       {
         name: "Node.js",
         category: "backend",
         status: "demonstrated",
-        description: "Asynchronous I/O, server-side JavaScript runtime environments",
+        description: "Asynchronous I/O and server-side service runtimes",
         projectAssociation: "SentinelAI",
       },
       {
         name: "Express.js",
         category: "backend",
         status: "demonstrated",
-        description: "RESTful routing, microservice coordination, middleware pipelines",
+        description: "REST routing, middleware pipelines, and simulated microservices",
         projectAssociation: "SentinelAI",
       },
       {
         name: "FastAPI",
         category: "backend",
         status: "demonstrated",
-        description: "High-performance Python API microservice with automatic OpenAPI docs",
+        description: "Typed Python inference endpoints and interactive OpenAPI docs",
         projectAssociation: "Monsoon",
       },
       {
         name: "Socket.IO",
         category: "backend",
         status: "demonstrated",
-        description: "Real-time bidirectional event streaming and incident feeds",
+        description: "Low-latency bidirectional telemetry and live incident feeds",
         projectAssociation: "SentinelAI",
       },
       {
         name: "REST APIs",
         category: "backend",
         status: "demonstrated",
-        description: "Clean endpoint contracts, status code conventions, and payload design",
-        projectAssociation: "SentinelAI, Monsoon",
+        description: "Endpoint design, validation, and service-to-service contracts",
+        projectAssociation: "SentinelAI · Monsoon",
       },
     ],
   },
   {
     id: "databases",
-    title: "Databases & Storage",
-    shortDescription: "Document stores and relational database persistence",
+    roman: "IV",
+    title: "Databases",
+    shortDescription:
+      "Document and relational storage engines for structured and event data",
     items: [
       {
         name: "MongoDB",
         category: "databases",
         status: "demonstrated",
-        description: "Document data modeling, aggregations, and high-velocity persistence",
+        description: "Document modeling, incident persistence, and aggregation flows",
         projectAssociation: "SentinelAI",
       },
       {
         name: "PostgreSQL",
         category: "databases",
         status: "applied",
-        description: "Relational modeling, indexing, ACID transactions",
+        description: "Relational schema design, indexing, and ACID transactions",
       },
       {
         name: "MySQL",
         category: "databases",
         status: "applied",
-        description: "Relational schemas, query optimization, structured tables",
+        description: "Structured tables, joins, and relational query practice",
+      },
+    ],
+  },
+  {
+    id: "devops",
+    roman: "V",
+    title: "DevOps & Infrastructure",
+    shortDescription:
+      "Cloud hosting, containerization fundamentals, and Unix operating environments",
+    items: [
+      {
+        name: "Docker",
+        category: "devops",
+        status: "applied",
+        description: "Container definitions, reproducible builds, and isolated services",
+      },
+      {
+        name: "Linux",
+        category: "devops",
+        status: "applied",
+        description: "Shell scripting, permissions, and process diagnostics",
+      },
+      {
+        name: "AWS",
+        category: "devops",
+        status: "applied",
+        description: "Cloud storage, compute fundamentals, and deployment concepts",
+      },
+      {
+        name: "Vercel",
+        category: "devops",
+        status: "demonstrated",
+        description: "Production frontend hosting, edge delivery, and CI previews",
+        projectAssociation: "Monsoon · Portfolio",
+      },
+    ],
+  },
+  {
+    id: "tools",
+    roman: "VI",
+    title: "Tools & Platforms",
+    shortDescription:
+      "Version control, collaborative engineering workflows, and development environments",
+    items: [
+      {
+        name: "Git",
+        category: "tools",
+        status: "demonstrated",
+        description: "Branching, rebasing, worktrees, and clean commit history",
+      },
+      {
+        name: "GitHub",
+        category: "tools",
+        status: "demonstrated",
+        description: "Source hosting, repository workflows, and collaborative delivery",
+      },
+      {
+        name: "VS Code",
+        category: "tools",
+        status: "demonstrated",
+        description: "Primary editing environment, debugging, and language tooling",
       },
     ],
   },
   {
     id: "ai-ml",
-    title: "AI & Machine Learning",
-    shortDescription: "Multimodal LLM reasoning, computer vision, and probabilistic tabular models",
+    roman: "VII",
+    title: "AI & Applied ML",
+    shortDescription:
+      "Probabilistic models, LLM reasoning, and client-side inference used in flagship builds",
     items: [
       {
         name: "Google Gemini API",
         category: "ai-ml",
         status: "demonstrated",
-        description: "Contextual reasoning, evidence grounding, structured JSON generation",
-        projectAssociation: "SentinelAI (2.5 Flash), SecurePlay",
+        description: "Evidence-grounded incident reasoning & risk evaluation",
+        projectAssociation: "SentinelAI · SecurePlay",
       },
       {
         name: "XGBoost",
         category: "ai-ml",
         status: "demonstrated",
-        description: "Gradient boosted decision trees for probabilistic meteorological forecasting",
-        projectAssociation: "Monsoon",
-      },
-      {
-        name: "Isotonic Regression",
-        category: "ai-ml",
-        status: "demonstrated",
-        description: "Non-parametric probability calibration to minimize test Brier score",
+        description: "12-model ensemble across 7–30 day meteorological horizons",
         projectAssociation: "Monsoon",
       },
       {
         name: "Scikit-learn",
         category: "ai-ml",
         status: "demonstrated",
-        description: "Evaluation metrics (ROC-AUC, Brier score), pipeline preprocessing",
+        description: "Feature pipelines, ROC-AUC, and calibration evaluation",
+        projectAssociation: "Monsoon",
+      },
+      {
+        name: "Isotonic Regression",
+        category: "ai-ml",
+        status: "demonstrated",
+        description: "Non-parametric probability calibration (0.042 test Brier score)",
         projectAssociation: "Monsoon",
       },
       {
         name: "Face-api.js",
         category: "ai-ml",
         status: "demonstrated",
-        description: "Client-side facial landmark detection and age estimation models",
+        description: "Browser-local facial age estimation without biometric storage",
         projectAssociation: "SecurePlay",
-      },
-    ],
-  },
-  {
-    id: "tools",
-    title: "Tools & Infrastructure",
-    shortDescription: "Development workflows, deployment platforms, and system tooling",
-    items: [
-      {
-        name: "Git",
-        category: "tools",
-        status: "demonstrated",
-        description: "Distributed version control, branch workflows, and commit hygiene",
-      },
-      {
-        name: "GitHub",
-        category: "tools",
-        status: "demonstrated",
-        description: "Open-source collaboration, pull requests, issue tracking",
-      },
-      {
-        name: "VS Code",
-        category: "tools",
-        status: "demonstrated",
-        description: "Primary engineering IDE, extensions, and workspace configuration",
-      },
-      {
-        name: "Vercel",
-        category: "tools",
-        status: "demonstrated",
-        description: "Edge networks, automated CI/CD previews, and production hosting",
-        projectAssociation: "Monsoon, Portfolio",
-      },
-      {
-        name: "Linux",
-        category: "tools",
-        status: "applied",
-        description: "Shell environments, file permissions, and process management",
-      },
-      {
-        name: "Docker",
-        category: "tools",
-        status: "applied",
-        description: "Containerization fundamentals, Dockerfile definitions, isolated images",
-      },
-      {
-        name: "AWS",
-        category: "tools",
-        status: "applied",
-        description: "Cloud fundamentals, object storage, and basic compute instances",
       },
     ],
   },
@@ -282,33 +304,32 @@ export const skillsInventory: TechCategory[] = [
 export const currentlyExploring: ExploringItem[] = [
   {
     name: "Docker & Containerization",
-    area: "DevOps & Infrastructure",
-    detail: "Multi-stage container builds, reproducible developer environments, and service orchestration.",
+    area: "DevOps",
+    detail: "Multi-stage container builds and reproducible multi-service setups.",
   },
   {
     name: "Kubernetes",
-    area: "Distributed Infrastructure",
-    detail: "Pod lifecycle management, ingress controllers, cluster scaling, and resilience patterns.",
+    area: "Orchestration",
+    detail: "Pod lifecycles, ingress routing, and resilient workload scaling.",
   },
   {
     name: "Redis",
-    area: "Data Systems & Caching",
-    detail: "In-memory key-value caching, Pub/Sub channels, rate limiting, and session stores.",
+    area: "Caching & Pub/Sub",
+    detail: "In-memory caching, rate limiting, and low-latency message brokering.",
   },
   {
     name: "Kafka",
     area: "Event Streaming",
-    detail: "High-throughput distributed event streaming, partitioned topics, and consumer group semantics.",
+    detail: "Partitioned log architecture and asynchronous event-driven pipelines.",
   },
   {
     name: "Advanced System Design",
-    area: "Software Architecture",
-    detail: "Consistent hashing, CAP theorem trade-offs, consensus protocols, and resilient scaling architectures.",
+    area: "Architecture",
+    detail: "Consistent hashing, consensus trade-offs, and fault-tolerant systems.",
   },
   {
-    name: "OAuth2 & Authentication Architecture",
-    area: "Security & Identity",
-    detail: "JWT life cycles, PKCE flows, refresh token rotation, and RBAC authorization protocols.",
+    name: "OAuth2 & Auth Architecture",
+    area: "Security",
+    detail: "PKCE flows, token rotation, and scoped authorization patterns.",
   },
 ];
-

@@ -9,7 +9,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-10 w-full px-6 py-28 sm:py-36 bg-background border-t border-border/40 scroll-mt-20 overflow-hidden"
+      className="relative z-10 w-full px-6 py-28 sm:py-36 bg-background/75 backdrop-blur-[2px] border-t border-gallery-gold/15 scroll-mt-20 overflow-hidden"
     >
       {/* Subtle Ambient Crimson Glow */}
       <div

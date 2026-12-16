@@ -1,6 +1,9 @@
 export interface NavItem {
+  number: string;
   label: string;
+  shortLabel: string;
   href: string;
+  sectionId: string;
   isAvailable: boolean;
   tag?: string;
 }
@@ -46,14 +49,15 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "PRIYANSHU PANWAR",
-  eyebrow: "SOFTWARE DEVELOPER · INDIA",
-  role: "Software Developer",
+  name: "Priyanshu Panwar",
+  eyebrow: "Software Engineer · Full-Stack Developer",
+  role: "Software Engineer & Full-Stack Developer",
   location: "India",
-  tagline: "Engineering resilient systems and cinematic digital experiences.",
+  tagline:
+    "Engineering resilient full-stack systems, AI-powered applications, and thoughtful software products.",
   description:
-    "Developer focused on building practical web software, exploring modern systems engineering, and solving complex algorithmic challenges.",
-  status: "PHASE 8 / CONTACT & FOOTER COMPLETE",
+    "Computer Science undergraduate at ABES Institute of Technology building full-stack web software, AI-powered applications, and solving algorithmic challenges.",
+  status: "EXHIBITION · CHAPTER I",
   year: 2026,
   contact: {
     email: "arpitpriyanshupanwar098@gmail.com",
@@ -95,11 +99,53 @@ export const siteConfig: SiteConfig = {
     "Building practical software products",
   ],
   navItems: [
-    { label: "Home", href: "/#hero", isAvailable: true },
-    { label: "About", href: "/#about", isAvailable: true },
-    { label: "Projects", href: "/#projects", isAvailable: true },
-    { label: "Achievements", href: "/#achievements", isAvailable: true },
-    { label: "Skills", href: "/#skills", isAvailable: true },
-    { label: "Contact", href: "/#contact", isAvailable: true },
+    {
+      number: "01",
+      label: "01 — The Beginning",
+      shortLabel: "The Beginning",
+      href: "/#beginning",
+      sectionId: "beginning",
+      isAvailable: true,
+    },
+    {
+      number: "02",
+      label: "02 — The Explorer",
+      shortLabel: "The Explorer",
+      href: "/#explorer",
+      sectionId: "explorer",
+      isAvailable: true,
+    },
+    {
+      number: "03",
+      label: "03 — The Workshop",
+      shortLabel: "The Workshop",
+      href: "/#workshop",
+      sectionId: "workshop",
+      isAvailable: true,
+    },
+    {
+      number: "04",
+      label: "04 — The Discovery",
+      shortLabel: "The Discovery",
+      href: "/#discovery",
+      sectionId: "discovery",
+      isAvailable: true,
+    },
+    {
+      number: "05",
+      label: "05 — The Academy",
+      shortLabel: "The Academy",
+      href: "/#academy",
+      sectionId: "academy",
+      isAvailable: true,
+    },
+    {
+      number: "06",
+      label: "06 — Beyond the Horizon",
+      shortLabel: "Beyond the Horizon",
+      href: "/#horizon",
+      sectionId: "horizon",
+      isAvailable: true,
+    },
   ],
 };

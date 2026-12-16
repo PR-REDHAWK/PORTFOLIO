@@ -1,35 +1,42 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { ShrineHero } from "@/components/intro/ShrineHero";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { AchievementsSection } from "@/components/sections/AchievementsSection";
-import { SkillsSection } from "@/components/skills/SkillsSection";
-import { ContactSection } from "@/components/contact/ContactSection";
+import { GalleryBackdrop } from "@/components/exhibition/GalleryBackdrop";
+import { ExhibitionRail } from "@/components/exhibition/ExhibitionRail";
+import { BeginningSection } from "@/components/exhibition/BeginningSection";
+import { ExplorerSection } from "@/components/exhibition/ExplorerSection";
+import { WorkshopSection } from "@/components/exhibition/WorkshopSection";
+import { DiscoverySection } from "@/components/exhibition/DiscoverySection";
+import { AcademySection } from "@/components/exhibition/AcademySection";
+import { HorizonSection } from "@/components/exhibition/HorizonSection";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-background text-text-primary">
+    <div className="min-h-screen flex flex-col text-text-primary relative">
+      {/* Persistent Continuous Painting Crossfade Canvas */}
+      <GalleryBackdrop />
+
+      {/* Minimal Exhibition Header & Plate Rail */}
       <Header />
+      <ExhibitionRail />
 
-      <main className="flex-1 flex flex-col">
-        {/* Static Shrine Hero (Section ID: hero) */}
-        <ShrineHero />
+      <main className="flex-1 flex flex-col relative z-10">
+        {/* Page 01 — The Beginning (The Voyage of Life: Childhood — Thomas Cole) */}
+        <BeginningSection />
 
-        {/* Section 01: About (Section ID: about) */}
-        <AboutSection />
+        {/* Page 02 — The Explorer (Wanderer Above the Sea of Fog — Caspar David Friedrich) */}
+        <ExplorerSection />
 
-        {/* Section 02: Featured Projects (Section ID: projects) */}
-        <ProjectsSection />
+        {/* Page 03 — The Workshop (Musei di Parma) */}
+        <WorkshopSection />
 
-        {/* Section 03: Achievements & Competitive Programming (Section ID: achievements) */}
-        <AchievementsSection />
+        {/* Page 04 — The Discovery (Disputation of the Holy Sacrament — Raphael) */}
+        <DiscoverySection />
 
-        {/* Section 04: The Arsenal — Technical Stack & Exploring (Section ID: skills) */}
-        <SkillsSection />
+        {/* Page 05 — The Academy (The School of Athens — Raphael) */}
+        <AcademySection />
 
-        {/* Section 05: Contact & Direct Dispatch (Section ID: contact) */}
-        <ContactSection />
+        {/* Page 06 — Beyond the Horizon (The Starry Night — Vincent van Gogh) */}
+        <HorizonSection />
       </main>
 
       <Footer />

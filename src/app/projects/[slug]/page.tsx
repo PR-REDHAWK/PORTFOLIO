@@ -18,7 +18,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
 
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   }
 
   return {
-    title: `${project.title} · Engineering Case Study`,
+    title: `${project.title} · Engineering Monograph`,
     description: project.shortDescription,
   };
 }
@@ -43,31 +45,33 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-text-primary">
+    <div className="min-h-screen flex flex-col bg-gallery-obsidian text-gallery-ivory">
       <Header />
 
       <main className="flex-1 pt-28 sm:pt-36 pb-24 px-6 relative overflow-hidden">
-        {/* Subtle Ambient Crimson Glow */}
+        {/* Subtle Warm Museum Radial Glow */}
         <div
-          className="absolute top-1/4 right-1/4 w-96 h-96 bg-accent-crimson/[0.04] blur-3xl pointer-events-none"
+          className="absolute top-24 right-1/4 w-96 h-96 bg-gallery-gold/[0.04] blur-3xl pointer-events-none"
           aria-hidden="true"
         />
 
         <article className="max-w-5xl mx-auto w-full relative z-10 space-y-16">
           {/* Back Navigation Bar */}
-          <div className="flex items-center justify-between pb-6 border-b border-border/60">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gallery-gold/20">
             <Link
-              href="/#projects"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-text-secondary hover:text-text-primary transition-colors py-1 group focus:outline-hidden focus-visible:ring-1 focus-visible:ring-accent-crimson rounded-xs"
+              href="/#discovery"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-gallery-stone hover:text-gallery-ivory transition-colors py-1 group focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold rounded-xs"
             >
-              <span className="text-accent-crimson transition-transform duration-200 group-hover:-translate-x-1">
+              <span className="text-gallery-gold transition-transform duration-200 group-hover:-translate-x-1">
                 ←
               </span>
-              <span>Back to Projects</span>
+              <span>Back to The Discovery</span>
             </Link>
 
-            <span className="font-mono text-xs uppercase tracking-widest text-accent-crimson flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-accent-crimson rounded-[1px]" />
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-gallery-gold flex items-center gap-2">
+              <span className="text-[9px]" aria-hidden="true">
+                ◆
+              </span>
               {project.category}
             </span>
           </div>
@@ -75,13 +79,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {/* 1. Project Header & Title */}
           <header className="space-y-6">
             <div className="space-y-4">
-              <h1 className="font-sans font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight text-text-primary leading-[1.05]">
+              <h1 className="font-serif font-semibold text-5xl sm:text-6xl md:text-7xl tracking-tight text-gallery-ivory leading-[1.02]">
                 {project.title}
               </h1>
-              <p className="font-mono text-sm sm:text-base text-text-secondary max-w-3xl leading-relaxed tracking-wide">
+              <p className="font-serif italic text-xl sm:text-2xl text-gallery-parchment/90 max-w-3xl leading-snug">
                 {project.subtitle}
               </p>
             </div>
+
+            <div className="gallery-hairline w-36" aria-hidden="true" />
 
             {/* Quick Action Link Pills */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -90,7 +96,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={project.links.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs uppercase tracking-[0.16em] px-4 py-2 bg-accent-crimson text-white hover:bg-accent-crimson/90 transition-colors flex items-center gap-2 rounded-[1px]"
+                  className="font-mono text-xs uppercase tracking-[0.18em] px-5 py-2.5 bg-gallery-gold text-gallery-obsidian font-medium hover:bg-gallery-ivory transition-colors flex items-center gap-2 rounded-[1px]"
                 >
                   <span>Live Application</span>
                   <span>↗</span>
@@ -102,7 +108,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={project.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs uppercase tracking-[0.16em] px-4 py-2 border border-border bg-background-elevated hover:border-text-secondary transition-colors flex items-center gap-2 text-text-primary rounded-[1px]"
+                  className="font-mono text-xs uppercase tracking-[0.18em] px-5 py-2.5 border border-gallery-gold/35 bg-[#15120d] hover:border-gallery-gold transition-colors flex items-center gap-2 text-gallery-ivory rounded-[1px]"
                 >
                   <span>GitHub Repository</span>
                   <span>↗</span>
@@ -114,7 +120,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={project.links.docs}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs uppercase tracking-[0.16em] px-4 py-2 border border-border bg-background-elevated hover:border-text-secondary transition-colors flex items-center gap-2 text-text-secondary hover:text-text-primary rounded-[1px]"
+                  className="font-mono text-xs uppercase tracking-[0.18em] px-5 py-2.5 border border-gallery-gold/25 bg-[#15120d] hover:border-gallery-gold transition-colors flex items-center gap-2 text-gallery-stone hover:text-gallery-ivory rounded-[1px]"
                 >
                   <span>Interactive API Docs</span>
                   <span>↗</span>
@@ -122,7 +128,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
 
               {!project.links.github && !project.links.live && (
-                <span className="font-mono text-[11px] uppercase tracking-wider text-text-secondary/60 px-3 py-1.5 border border-border/40 bg-background-elevated/30">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-gallery-stone/70 px-3.5 py-1.5 border border-gallery-gold/20 bg-[#15120d]/60">
                   Private / Verified Showcase Build
                 </span>
               )}
@@ -143,24 +149,26 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {/* Reported Evaluation Metrics (if present) */}
           {project.metrics && project.metrics.length > 0 && (
             <section className="space-y-4">
-              <div className="font-mono text-xs uppercase tracking-[0.2em] text-accent-crimson flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-accent-crimson rounded-[1px]" />
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-gallery-gold flex items-center gap-2">
+                <span className="text-[9px]" aria-hidden="true">
+                  ◆
+                </span>
                 Reported Model Evaluation
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {project.metrics.map((m) => (
                   <div
                     key={m.value}
-                    className="p-5 border border-border bg-background-elevated"
+                    className="p-5 border border-gallery-gold/25 bg-[#15120d]"
                   >
-                    <div className="font-mono font-bold text-2xl text-accent-crimson">
+                    <div className="font-serif font-semibold text-3xl text-gallery-gold">
                       {m.metric}
                     </div>
-                    <div className="font-mono text-xs text-text-primary uppercase tracking-wider mt-1">
+                    <div className="font-mono text-xs text-gallery-ivory uppercase tracking-wider mt-1">
                       {m.value}
                     </div>
                     {m.context && (
-                      <div className="text-xs text-text-secondary/80 mt-2 font-light leading-relaxed">
+                      <div className="text-xs text-gallery-stone/80 mt-2 font-light leading-relaxed">
                         {m.context}
                       </div>
                     )}
@@ -171,25 +179,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           )}
 
           {/* 3. Problem Statement & Overview */}
-          <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start border-t border-border/40 pt-12">
+          <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start border-t border-gallery-gold/18 pt-12">
             <div className="md:col-span-4 space-y-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-crimson flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-accent-crimson inline-block" />
-                Context & Problem
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gallery-gold flex items-center gap-2">
+                <span className="text-[9px]" aria-hidden="true">
+                  ◆
+                </span>
+                Context &amp; Problem
               </span>
-              <h2 className="font-sans font-semibold text-2xl text-text-primary">
+              <h2 className="font-serif font-semibold text-3xl text-gallery-ivory">
                 Problem Statement
               </h2>
             </div>
             <div className="md:col-span-8 space-y-6">
-              <p className="text-base sm:text-lg text-text-secondary font-light leading-relaxed">
+              <p className="text-base sm:text-lg text-gallery-parchment font-light leading-relaxed">
                 {project.problemStatement}
               </p>
               <div className="space-y-4">
                 {project.fullDescription.map((paragraph, idx) => (
                   <p
                     key={idx}
-                    className="text-sm sm:text-base text-text-secondary font-light leading-relaxed"
+                    className="text-sm sm:text-base text-gallery-stone font-light leading-relaxed"
                   >
                     {paragraph}
                   </p>
@@ -199,14 +209,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
 
           {/* 4. Solution & Architecture Highlights */}
-          <section className="space-y-8 border-t border-border/40 pt-12">
+          <section className="space-y-8 border-t border-gallery-gold/18 pt-12">
             <div className="space-y-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-crimson flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-accent-crimson inline-block" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gallery-gold flex items-center gap-2">
+                <span className="text-[9px]" aria-hidden="true">
+                  ◆
+                </span>
                 Systems Engineering
               </span>
-              <h2 className="font-sans font-semibold text-2xl text-text-primary">
-                Solution & Architectural Design
+              <h2 className="font-serif font-semibold text-3xl text-gallery-ivory">
+                Solution &amp; Architectural Design
               </h2>
             </div>
 
@@ -215,15 +227,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.architectureHighlights.map((highlight) => (
                 <div
                   key={highlight.label}
-                  className="p-6 border border-border bg-background-elevated space-y-3"
+                  className="p-6 border border-gallery-gold/22 border-t-2 border-t-gallery-gold/55 bg-[#15120d] space-y-3"
                 >
-                  <div className="w-8 h-8 border border-border flex items-center justify-center">
-                    <span className="w-1.5 h-1.5 bg-accent-crimson" />
-                  </div>
-                  <h3 className="font-mono text-xs uppercase tracking-wider text-text-primary font-semibold">
+                  <span className="font-mono text-xs uppercase tracking-wider text-gallery-gold font-semibold block">
                     {highlight.label}
-                  </h3>
-                  <p className="text-sm text-text-secondary font-light leading-relaxed">
+                  </span>
+                  <p className="text-sm text-gallery-stone font-light leading-relaxed">
                     {highlight.detail}
                   </p>
                 </div>
@@ -231,17 +240,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
 
             {/* Architecture Walkthrough Details */}
-            <div className="p-6 sm:p-8 border border-border/60 bg-background-elevated/40 space-y-4">
-              <h3 className="font-mono text-xs uppercase tracking-widest text-text-primary">
+            <div className="p-6 sm:p-8 border border-gallery-gold/20 bg-[#14110d]/70 space-y-4">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-gallery-gold">
                 Architectural Breakdown
               </h3>
               <ul className="space-y-3">
                 {project.solutionArchitecture.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 text-sm text-text-secondary font-light"
+                    className="flex items-start gap-3 text-sm text-gallery-stone font-light"
                   >
-                    <span className="font-mono text-xs text-accent-crimson/80 mt-0.5">
+                    <span className="font-mono text-xs text-gallery-gold mt-0.5">
                       [{idx + 1}]
                     </span>
                     <span>{item}</span>
@@ -252,13 +261,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
 
           {/* 5. Key Features Taxonomy */}
-          <section className="space-y-6 border-t border-border/40 pt-12">
+          <section className="space-y-6 border-t border-gallery-gold/18 pt-12">
             <div className="space-y-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-crimson flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-accent-crimson inline-block" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gallery-gold flex items-center gap-2">
+                <span className="text-[9px]" aria-hidden="true">
+                  ◆
+                </span>
                 Capabilities
               </span>
-              <h2 className="font-sans font-semibold text-2xl text-text-primary">
+              <h2 className="font-serif font-semibold text-3xl text-gallery-ivory">
                 Key Features
               </h2>
             </div>
@@ -267,12 +278,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.keyFeatures.map((feature, idx) => (
                 <div
                   key={idx}
-                  className="p-4 border border-border/50 bg-background-elevated flex items-start gap-3"
+                  className="p-4 border border-gallery-gold/18 bg-[#15120d] flex items-start gap-3"
                 >
-                  <span className="font-mono text-xs text-accent-crimson/70">
+                  <span className="font-mono text-xs text-gallery-gold/80">
                     {idx < 9 ? `0${idx + 1}` : idx + 1}
                   </span>
-                  <span className="text-sm text-text-primary/90 font-light">
+                  <span className="text-sm text-gallery-ivory/90 font-light">
                     {feature}
                   </span>
                 </div>
@@ -281,27 +292,29 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
 
           {/* 6. Technology Stack Breakdown */}
-          <section className="space-y-6 border-t border-border/40 pt-12">
+          <section className="space-y-6 border-t border-gallery-gold/18 pt-12">
             <div className="space-y-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-crimson flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-accent-crimson inline-block" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gallery-gold flex items-center gap-2">
+                <span className="text-[9px]" aria-hidden="true">
+                  ◆
+                </span>
                 Technology Stack
               </span>
-              <h2 className="font-sans font-semibold text-2xl text-text-primary">
-                Components & Libraries
+              <h2 className="font-serif font-semibold text-3xl text-gallery-ivory">
+                Components &amp; Libraries
               </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               {project.technologyStack.aiMl && (
-                <div className="p-5 border border-border bg-background-elevated space-y-3">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-accent-crimson">
-                    AI & Intelligence
+                <div className="p-5 border border-gallery-gold/20 bg-[#15120d] space-y-3">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-gallery-gold">
+                    AI &amp; Intelligence
                   </p>
-                  <ul className="space-y-1.5 font-mono text-xs text-text-primary">
+                  <ul className="space-y-1.5 font-mono text-xs text-gallery-ivory">
                     {project.technologyStack.aiMl.map((item) => (
                       <li key={item} className="flex items-center gap-2">
-                        <span className="w-1 h-1 bg-border inline-block" />
+                        <span className="w-1 h-1 bg-gallery-gold/60 inline-block" />
                         {item}
                       </li>
                     ))}
@@ -310,14 +323,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
 
               {project.technologyStack.backend && (
-                <div className="p-5 border border-border bg-background-elevated space-y-3">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-accent-crimson">
-                    Backend & Services
+                <div className="p-5 border border-gallery-gold/20 bg-[#15120d] space-y-3">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-gallery-gold">
+                    Backend &amp; Services
                   </p>
-                  <ul className="space-y-1.5 font-mono text-xs text-text-primary">
+                  <ul className="space-y-1.5 font-mono text-xs text-gallery-ivory">
                     {project.technologyStack.backend.map((item) => (
                       <li key={item} className="flex items-center gap-2">
-                        <span className="w-1 h-1 bg-border inline-block" />
+                        <span className="w-1 h-1 bg-gallery-gold/60 inline-block" />
                         {item}
                       </li>
                     ))}
@@ -326,14 +339,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
 
               {project.technologyStack.frontend && (
-                <div className="p-5 border border-border bg-background-elevated space-y-3">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-accent-crimson">
-                    Frontend & Client
+                <div className="p-5 border border-gallery-gold/20 bg-[#15120d] space-y-3">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-gallery-gold">
+                    Frontend &amp; Client
                   </p>
-                  <ul className="space-y-1.5 font-mono text-xs text-text-primary">
+                  <ul className="space-y-1.5 font-mono text-xs text-gallery-ivory">
                     {project.technologyStack.frontend.map((item) => (
                       <li key={item} className="flex items-center gap-2">
-                        <span className="w-1 h-1 bg-border inline-block" />
+                        <span className="w-1 h-1 bg-gallery-gold/60 inline-block" />
                         {item}
                       </li>
                     ))}
@@ -342,14 +355,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
 
               {project.technologyStack.database && (
-                <div className="p-5 border border-border bg-background-elevated space-y-3">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-accent-crimson">
-                    Database & Storage
+                <div className="p-5 border border-gallery-gold/20 bg-[#15120d] space-y-3">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-gallery-gold">
+                    Database &amp; Storage
                   </p>
-                  <ul className="space-y-1.5 font-mono text-xs text-text-primary">
+                  <ul className="space-y-1.5 font-mono text-xs text-gallery-ivory">
                     {project.technologyStack.database.map((item) => (
                       <li key={item} className="flex items-center gap-2">
-                        <span className="w-1 h-1 bg-border inline-block" />
+                        <span className="w-1 h-1 bg-gallery-gold/60 inline-block" />
                         {item}
                       </li>
                     ))}
@@ -360,14 +373,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
 
           {/* 7. Engineering Challenges & Design Decisions */}
-          <section className="space-y-6 border-t border-border/40 pt-12">
+          <section className="space-y-6 border-t border-gallery-gold/18 pt-12">
             <div className="space-y-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-crimson flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-accent-crimson inline-block" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gallery-gold flex items-center gap-2">
+                <span className="text-[9px]" aria-hidden="true">
+                  ◆
+                </span>
                 Reflections
               </span>
-              <h2 className="font-sans font-semibold text-2xl text-text-primary">
-                Engineering Challenges & Design Decisions
+              <h2 className="font-serif font-semibold text-3xl text-gallery-ivory">
+                Engineering Challenges &amp; Design Decisions
               </h2>
             </div>
 
@@ -375,9 +390,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.engineeringChallenges.map((challenge, idx) => (
                 <div
                   key={idx}
-                  className="p-5 border-l-2 border-accent-crimson border-y border-r border-border/40 bg-background-elevated/40"
+                  className="p-5 border-l-2 border-gallery-gold border-y border-r border-gallery-gold/18 bg-[#15120d]/70"
                 >
-                  <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-light">
+                  <p className="text-sm sm:text-base text-gallery-stone leading-relaxed font-light">
                     {challenge}
                   </p>
                 </div>
@@ -386,16 +401,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
 
           {/* Bottom Navigation */}
-          <footer className="pt-12 border-t border-border/60 flex items-center justify-between">
+          <footer className="pt-12 border-t border-gallery-gold/20 flex items-center justify-between">
             <Link
-              href="/#projects"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-text-primary hover:text-accent-crimson transition-colors py-2 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-accent-crimson"
+              href="/#discovery"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-gallery-ivory hover:text-gallery-gold transition-colors py-2 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
             >
-              <span>← Return to All Projects</span>
+              <span>← Return to The Discovery</span>
             </Link>
 
-            <span className="font-mono text-[11px] text-text-secondary/60 uppercase">
-              Phase 05 Showcase
+            <span className="font-mono text-[11px] text-gallery-stone/60 uppercase">
+              Exhibition Monograph
             </span>
           </footer>
         </article>
@@ -405,4 +420,3 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     </div>
   );
 }
-
