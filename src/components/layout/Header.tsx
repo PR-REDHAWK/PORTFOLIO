@@ -64,21 +64,33 @@ export function Header() {
     }
   };
 
+  const isCondensed = scrolled || mobileMenuOpen || !isHome;
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled || mobileMenuOpen || !isHome
-          ? "bg-gallery-obsidian/88 backdrop-blur-md border-b border-gallery-gold/20 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
-          : "bg-gradient-to-b from-black/50 via-black/20 to-transparent border-b border-transparent py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
+    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+      {/* Feathered atmospheric canopy — fades smoothly into the painting with zero boxy cutoff */}
+      <div
+        className={`absolute inset-x-0 top-0 pointer-events-none transition-all duration-500 ${
+          mobileMenuOpen
+            ? "h-20 bg-[#0b0a08]/95"
+            : isCondensed
+            ? "h-24 bg-gradient-to-b from-[#0b0a08]/88 via-[#0b0a08]/55 to-transparent"
+            : "h-24 bg-gradient-to-b from-[#0b0a08]/55 via-[#0b0a08]/20 to-transparent"
+        }`}
+        aria-hidden="true"
+      />
+
+      <div
+        className={`relative z-10 max-w-7xl mx-auto px-6 flex items-center justify-between gap-4 pointer-events-auto transition-all duration-500 ${
+          isCondensed ? "py-3.5" : "py-5"
+        }`}
+      >
         {/* Curatorial Wordmark */}
         <div className="flex items-center gap-4 shrink-0">
           <Link
             href="/#beginning"
             onClick={(e) => handleNavClick(e, "beginning", true)}
-            className="flex items-center gap-2.5 group focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold rounded-xs py-0.5 whitespace-nowrap"
+            className="flex items-center gap-2.5 group focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold rounded-xs py-0.5 whitespace-nowrap drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
           >
             <span
               className="text-gallery-gold text-[10px] leading-none transition-transform duration-300 group-hover:rotate-45"
@@ -92,11 +104,11 @@ export function Header() {
           </Link>
 
           {isHome && (
-            <div className="hidden 2xl:flex items-center gap-2 pl-4 border-l border-gallery-gold/25 whitespace-nowrap">
+            <div className="hidden 2xl:flex items-center gap-2 pl-4 border-l border-gallery-gold/30 whitespace-nowrap drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
               <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-gallery-gold">
                 {activeChapter.number}
               </span>
-              <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-gallery-stone">
+              <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-gallery-ivory/80">
                 {activeChapter.title}
               </span>
             </div>
@@ -119,17 +131,17 @@ export function Header() {
                       handleNavClick(e, item.sectionId, item.isAvailable)
                     }
                     aria-current={isCurrent ? "location" : undefined}
-                    className={`font-mono text-[11px] tracking-[0.14em] uppercase transition-colors py-1 relative group focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold rounded-xs flex items-center gap-1.5 whitespace-nowrap ${
+                    className={`font-mono text-[11px] tracking-[0.14em] uppercase transition-colors py-1 relative group focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold rounded-xs flex items-center gap-1.5 whitespace-nowrap drop-shadow-[0_1px_10px_rgba(0,0,0,0.95)] ${
                       isCurrent
                         ? "text-gallery-ivory"
-                        : "text-gallery-stone/80 hover:text-gallery-ivory"
+                        : "text-gallery-ivory/70 hover:text-gallery-ivory"
                     }`}
                   >
                     <span
                       className={`text-[9px] transition-colors ${
                         isCurrent
                           ? "text-gallery-gold"
-                          : "text-gallery-gold/60 group-hover:text-gallery-gold"
+                          : "text-gallery-gold/65 group-hover:text-gallery-gold"
                       }`}
                     >
                       {item.number}
@@ -149,12 +161,12 @@ export function Header() {
           </ul>
 
           {/* Museum Catalogue Resume Action */}
-          <div className="pl-4 border-l border-gallery-gold/25">
+          <div className="pl-4 border-l border-gallery-gold/30">
             {siteConfig.contact.resume.isAvailable ? (
               <a
                 href={siteConfig.contact.resume.path}
                 download="Priyanshu_Panwar_Resume.pdf"
-                className="font-mono text-[11px] tracking-[0.18em] uppercase px-3.5 py-1.5 border border-gallery-gold/45 bg-gallery-obsidian/60 text-gallery-ivory hover:bg-gallery-gold hover:text-gallery-obsidian transition-colors flex items-center gap-1.5 rounded-[1px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                className="font-mono text-[11px] tracking-[0.18em] uppercase px-3.5 py-1.5 border border-gallery-gold/40 bg-[#0d0b09]/45 backdrop-blur-[2px] text-gallery-ivory hover:bg-gallery-gold hover:text-gallery-obsidian hover:border-gallery-gold transition-all duration-200 flex items-center gap-1.5 rounded-[1px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
               >
                 <span>Resume</span>
                 <span aria-hidden="true">↓</span>
@@ -174,7 +186,7 @@ export function Header() {
         </nav>
 
         {/* Mobile Hamburger Toggle */}
-        <div className="flex md:hidden items-center gap-3">
+        <div className="flex md:hidden items-center gap-3 drop-shadow-[0_1px_10px_rgba(0,0,0,0.95)]">
           {isHome && (
             <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-gallery-gold">
               {activeChapter.number} / 06
@@ -214,7 +226,7 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="fixed inset-0 top-[57px] bg-gallery-obsidian/98 backdrop-blur-xl border-t border-gallery-gold/20 z-40 flex flex-col justify-between px-6 py-8 md:hidden overflow-y-auto"
+          className="fixed inset-0 top-[56px] bg-[#0b0a08]/95 backdrop-blur-xl border-t border-gallery-gold/20 z-40 flex flex-col justify-between px-6 py-8 md:hidden overflow-y-auto pointer-events-auto"
         >
           <nav aria-label="Mobile exhibition index" className="space-y-6">
             <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-gallery-gold flex items-center gap-2">
