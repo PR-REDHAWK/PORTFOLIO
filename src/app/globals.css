@@ -109,10 +109,23 @@ body {
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(6px);
   transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
     color 320ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
     background 360ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-btn-primary:not(:disabled):hover,
+.gallery-btn-secondary:not(:disabled):hover,
+.gallery-btn-wipe:not(:disabled):hover {
+  transform: scale(1.035);
+}
+
+.gallery-btn-primary:not(:disabled):active,
+.gallery-btn-secondary:not(:disabled):active,
+.gallery-btn-wipe:not(:disabled):active {
+  transform: scale(0.985);
 }
 
 .gallery-btn-primary > *,
@@ -309,6 +322,74 @@ body {
   animation: folioEnter 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Ask AI Concierge emerge / MacBook-style minimize animations */
+@keyframes conciergeEmerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.22, 0.09);
+    filter: blur(4px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(0.97, 1.015);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+    filter: blur(0);
+  }
+}
+
+@keyframes conciergeMinimize {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+    filter: blur(0);
+  }
+  40% {
+    opacity: 0.92;
+    transform: translate3d(6px, 14px, 0) scale(0.66, 0.86) skewX(-3deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.22, 0.08) skewX(-6deg);
+    filter: blur(3px);
+  }
+}
+
+.concierge-drawer {
+  transform-origin: calc(100% - 44px) calc(100% - 18px);
+  will-change: transform, opacity, filter;
+}
+
+.concierge-drawer[data-state="open"] {
+  animation: conciergeEmerge 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.concierge-drawer[data-state="closed"] {
+  animation: conciergeMinimize 340ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+.concierge-trigger {
+  transform-origin: center;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.concierge-trigger[data-state="hidden"] {
+  opacity: 0;
+  transform: scale(0.76);
+  pointer-events: none;
+}
+
 /* Accessibility: Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -323,6 +404,31 @@ body {
 
   .folio-transition {
     animation: none !important;
+  }
+
+  .concierge-drawer[data-state="open"],
+  .concierge-drawer[data-state="closed"] {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .concierge-trigger {
+    transition: none !important;
+  }
+
+  .gallery-btn-primary,
+  .gallery-btn-secondary,
+  .gallery-btn-wipe {
+    transition: none !important;
+  }
+
+  .gallery-btn-primary:not(:disabled):hover,
+  .gallery-btn-secondary:not(:disabled):hover,
+  .gallery-btn-wipe:not(:disabled):hover,
+  .gallery-btn-primary:not(:disabled):active,
+  .gallery-btn-secondary:not(:disabled):active,
+  .gallery-btn-wipe:not(:disabled):active {
+    transform: none !important;
   }
 
   .gallery-btn-primary::before,

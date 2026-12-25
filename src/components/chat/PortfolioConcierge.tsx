@@ -166,6 +166,7 @@ function FormattedMessage({ content }: { content: string }) {
 
 export function PortfolioConcierge() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isRendered, setIsRendered] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
@@ -175,6 +176,34 @@ export function PortfolioConcierge() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const scrollEndRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const openDrawer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setIsRendered(true);
+    setIsOpen(true);
+  }, []);
+
+  const closeDrawer = useCallback(() => {
+    setIsOpen(false);
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    closeTimerRef.current = window.setTimeout(
+      () => {
+        setIsRendered(false);
+        closeTimerRef.current = null;
+        triggerRef.current?.focus();
+      },
+      reducedMotion ? 0 : 340
+    );
+  }, []);
 
   // Scroll smoothly to latest message while chatting
   useEffect(() => {
@@ -185,7 +214,7 @@ export function PortfolioConcierge() {
   // Focus input when opening drawer
   useEffect(() => {
     if (isOpen) {
-      const id = window.setTimeout(() => inputRef.current?.focus(), 60);
+      const id = window.setTimeout(() => inputRef.current?.focus(), 140);
       return () => window.clearTimeout(id);
     }
   }, [isOpen]);
@@ -195,18 +224,20 @@ export function PortfolioConcierge() {
     if (!isOpen) return;
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsOpen(false);
-        triggerRef.current?.focus();
+        closeDrawer();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen]);
+  }, [isOpen, closeDrawer]);
 
-  // Abort active request if component unmounts
+  // Abort active request and clear animation timers if component unmounts
   useEffect(() => {
     return () => {
       abortControllerRef.current?.abort();
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
     };
   }, []);
 
@@ -328,16 +359,17 @@ export function PortfolioConcierge() {
 
   return (
     <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50">
-      {/* Collapsed Floating Trigger */}
-      {!isOpen && (
+      {/* Collapsed Floating Trigger — stays mounted during transitions so drawer emerges from / minimizes into it */}
+      {!isRendered && (
         <button
           ref={triggerRef}
           type="button"
-          onClick={() => setIsOpen(true)}
+          onClick={openDrawer}
+          data-state={isOpen ? "hidden" : "visible"}
           aria-expanded={false}
           aria-controls="portfolio-concierge-drawer"
           aria-label="Open AI portfolio concierge"
-          className="gallery-btn-primary rounded-[1px] px-4 py-2.5 inline-flex items-center gap-2.5 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+          className="concierge-trigger gallery-btn-primary rounded-[1px] px-4 py-2.5 inline-flex items-center gap-2.5 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
         >
           <span className="text-gallery-gold text-[10px] leading-none" aria-hidden="true">
             ◆
@@ -353,18 +385,19 @@ export function PortfolioConcierge() {
       )}
 
       {/* Expanded Floating Chatbot Drawer */}
-      {isOpen && (
+      {isRendered && (
         <section
           id="portfolio-concierge-drawer"
           role="dialog"
           aria-label="Exhibition Concierge AI Chatbot"
+          data-state={isOpen ? "open" : "closed"}
           style={{
             background:
               "linear-gradient(155deg, rgba(20, 17, 13, 0.58) 0%, rgba(11, 10, 8, 0.68) 55%, rgba(20, 16, 11, 0.56) 100%)",
             boxShadow:
               "0 24px 64px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(200, 164, 97, 0.22)",
           }}
-          className="folio-transition w-[calc(100vw-2.5rem)] sm:w-[380px] h-[min(510px,calc(100svh-5.5rem))] flex flex-col backdrop-blur-xl border border-gallery-gold/30 rounded-[1px] relative overflow-hidden"
+          className="concierge-drawer w-[calc(100vw-2.5rem)] sm:w-[380px] h-[min(510px,calc(100svh-5.5rem))] flex flex-col backdrop-blur-xl border border-gallery-gold/30 rounded-[1px] relative overflow-hidden"
         >
           {/* Gilded opposite-corner reticle accents matching gallery plaques */}
           <span
@@ -410,10 +443,7 @@ export function PortfolioConcierge() {
               )}
               <button
                 type="button"
-                onClick={() => {
-                  setIsOpen(false);
-                  triggerRef.current?.focus();
-                }}
+                onClick={closeDrawer}
                 aria-label="Close AI concierge"
                 className="gallery-btn-wipe w-7 h-7 flex items-center justify-center text-gallery-stone bg-[#0e0c09]/35 border border-gallery-gold/22 rounded-[1px] cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
               >
