@@ -337,7 +337,7 @@ export function PortfolioConcierge() {
           aria-expanded={false}
           aria-controls="portfolio-concierge-drawer"
           aria-label="Open AI portfolio concierge"
-          className="gallery-btn-primary px-4 py-2.5 inline-flex items-center gap-2.5 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+          className="gallery-btn-primary rounded-[1px] px-4 py-2.5 inline-flex items-center gap-2.5 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
         >
           <span className="text-gallery-gold text-[10px] leading-none" aria-hidden="true">
             ◆
@@ -358,26 +358,42 @@ export function PortfolioConcierge() {
           id="portfolio-concierge-drawer"
           role="dialog"
           aria-label="Exhibition Concierge AI Chatbot"
-          className="w-[calc(100vw-2.5rem)] sm:w-[380px] h-[min(510px,calc(100svh-5.5rem))] flex flex-col bg-[#0e0d0b]/96 backdrop-blur-xl border border-gallery-gold/35 shadow-[0_24px_64px_rgba(0,0,0,0.82)] relative overflow-hidden"
+          style={{
+            background:
+              "linear-gradient(155deg, rgba(20, 17, 13, 0.58) 0%, rgba(11, 10, 8, 0.68) 55%, rgba(20, 16, 11, 0.56) 100%)",
+            boxShadow:
+              "0 24px 64px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(200, 164, 97, 0.22)",
+          }}
+          className="folio-transition w-[calc(100vw-2.5rem)] sm:w-[380px] h-[min(510px,calc(100svh-5.5rem))] flex flex-col backdrop-blur-xl border border-gallery-gold/30 rounded-[1px] relative overflow-hidden"
         >
+          {/* Gilded opposite-corner reticle accents matching gallery plaques */}
+          <span
+            className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t border-l border-gallery-gold/80 z-20"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute bottom-0 right-0 w-3 h-3 border-b border-r border-gallery-gold/80 z-20"
+            aria-hidden="true"
+          />
+
           {/* Subtle top gold hairline accent */}
           <div
-            className="h-px w-full bg-gradient-to-r from-transparent via-gallery-gold/80 to-transparent shrink-0"
+            className="h-px w-full bg-gradient-to-r from-transparent via-gallery-gold/75 to-transparent shrink-0"
             aria-hidden="true"
           />
 
           {/* Drawer Header */}
-          <header className="px-4 py-3 border-b border-gallery-gold/20 flex items-center justify-between gap-3 shrink-0 bg-[#14120e]/90">
+          <header className="px-4 py-3 border-b border-gallery-gold/20 flex items-center justify-between gap-3 shrink-0 bg-[#0e0c09]/35">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-gallery-gold text-[10px] leading-none" aria-hidden="true">
                   ◆
                 </span>
-                <h2 className="font-serif text-lg font-semibold text-gallery-ivory tracking-wide truncate">
+                <h2 className="font-serif text-lg font-semibold text-gallery-ivory tracking-wide truncate drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
                   Exhibition Concierge
                 </h2>
               </div>
-              <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-gallery-stone/80 mt-0.5">
+              <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-gallery-stone/85 mt-0.5 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                 Ask about Priyanshu&apos;s work &amp; skills
               </p>
             </div>
@@ -387,7 +403,7 @@ export function PortfolioConcierge() {
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="font-mono text-[10px] uppercase tracking-[0.14em] px-2 py-1 text-gallery-stone hover:text-gallery-gold border border-gallery-gold/20 hover:border-gallery-gold/45 transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                  className="font-mono text-[10px] uppercase tracking-[0.14em] px-2 py-1 text-gallery-stone hover:text-gallery-gold bg-[#0e0c09]/35 hover:bg-gallery-gold/12 border border-gallery-gold/22 hover:border-gallery-gold/50 rounded-[1px] transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
                 >
                   Clear
                 </button>
@@ -399,7 +415,7 @@ export function PortfolioConcierge() {
                   triggerRef.current?.focus();
                 }}
                 aria-label="Close AI concierge"
-                className="w-7 h-7 flex items-center justify-center text-gallery-stone hover:text-gallery-ivory border border-gallery-gold/20 hover:border-gallery-gold/50 transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                className="w-7 h-7 flex items-center justify-center text-gallery-stone hover:text-gallery-ivory bg-[#0e0c09]/35 hover:bg-gallery-gold/12 border border-gallery-gold/22 hover:border-gallery-gold/50 rounded-[1px] transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
               >
                 <span className="text-sm leading-none" aria-hidden="true">
                   ✕
@@ -412,15 +428,15 @@ export function PortfolioConcierge() {
           <div className="flex-1 overflow-y-auto px-4 py-3.5 space-y-3.5">
             {messages.length === 0 ? (
               <div className="space-y-4">
-                <div className="p-3 border border-gallery-gold/20 bg-[#161411]/85 space-y-1.5">
-                  <p className="text-xs text-gallery-parchment/90 leading-relaxed">
+                <div className="p-3 border border-gallery-gold/20 bg-[#100d09]/40 backdrop-blur-xs rounded-[1px] space-y-1.5">
+                  <p className="text-xs text-gallery-parchment/95 leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
                     Welcome. Ask me anything about Priyanshu Panwar&apos;s projects, system
                     architectures, competitive programming, or background.
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-gallery-gold/90 block">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-gallery-gold/95 block drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                     Suggested Questions
                   </span>
                   <div className="flex flex-col gap-1.5">
@@ -429,7 +445,7 @@ export function PortfolioConcierge() {
                         key={prompt}
                         type="button"
                         onClick={() => void sendMessage(prompt)}
-                        className="text-left px-3 py-2 text-xs text-gallery-parchment/90 hover:text-gallery-ivory bg-[#161411]/75 hover:bg-gallery-gold/12 border border-gallery-gold/20 hover:border-gallery-gold/50 transition-colors flex items-center justify-between gap-2 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                        className="text-left px-3 py-2 text-xs text-gallery-parchment/95 hover:text-gallery-ivory bg-[#100d09]/35 hover:bg-gallery-gold/15 backdrop-blur-xs border border-gallery-gold/22 hover:border-gallery-gold/55 rounded-[1px] transition-colors flex items-center justify-between gap-2 cursor-pointer drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
                       >
                         <span>{prompt}</span>
                         <span className="text-gallery-gold text-[10px] shrink-0" aria-hidden="true">
@@ -448,7 +464,7 @@ export function PortfolioConcierge() {
                 if (msg.role === "user") {
                   return (
                     <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-[85%] px-3 py-2 bg-gallery-gold/15 border border-gallery-gold/35 text-[13px] text-gallery-ivory leading-relaxed whitespace-pre-wrap break-words">
+                      <div className="max-w-[85%] px-3 py-2 bg-gallery-gold/16 backdrop-blur-xs border border-gallery-gold/35 rounded-[1px] text-[13px] text-gallery-ivory leading-relaxed whitespace-pre-wrap break-words drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
                         {msg.content}
                       </div>
                     </div>
@@ -457,11 +473,11 @@ export function PortfolioConcierge() {
 
                 return (
                   <div key={msg.id} className="flex justify-start">
-                    <div className="max-w-[92%] px-3 py-2.5 bg-[#161411]/90 border border-gallery-gold/20">
+                    <div className="max-w-[92%] px-3 py-2.5 bg-[#0e0c09]/48 backdrop-blur-xs border border-gallery-gold/22 rounded-[1px] drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
                       {msg.content ? (
                         <FormattedMessage content={msg.content} />
                       ) : (
-                        <span className="font-mono text-[11px] text-gallery-stone/80">
+                        <span className="font-mono text-[11px] text-gallery-stone/85">
                           Thinking...
                         </span>
                       )}
@@ -480,7 +496,7 @@ export function PortfolioConcierge() {
             {error && (
               <div
                 role="alert"
-                className="px-3 py-2 text-xs text-[#f6c4c4] bg-[#3c1518]/80 border border-[#9e2a2b]/70"
+                className="px-3 py-2 text-xs text-[#f6c4c4] bg-[#3c1518]/65 backdrop-blur-xs border border-[#9e2a2b]/70 rounded-[1px]"
               >
                 {error}
               </div>
@@ -492,7 +508,7 @@ export function PortfolioConcierge() {
           {/* Input Bar */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 border-t border-gallery-gold/20 bg-[#14120e]/95 shrink-0 space-y-2"
+            className="p-3 border-t border-gallery-gold/20 bg-[#0e0c09]/35 shrink-0 space-y-2"
           >
             <div className="flex items-end gap-2">
               <label htmlFor="concierge-input" className="sr-only">
@@ -508,14 +524,14 @@ export function PortfolioConcierge() {
                 rows={1}
                 maxLength={MAX_INPUT_CHARS}
                 disabled={isStreaming}
-                className="flex-1 resize-none bg-[#0b0a08] border border-gallery-gold/25 focus:border-gallery-gold/70 px-3 py-2 text-xs text-gallery-ivory placeholder:text-gallery-stone/50 focus:outline-hidden disabled:opacity-60 max-h-24"
+                className="flex-1 resize-none bg-[#0b0a08]/45 backdrop-blur-xs border border-gallery-gold/25 focus:border-gallery-gold/70 rounded-[1px] px-3 py-2 text-xs text-gallery-ivory placeholder:text-gallery-stone/55 focus:outline-hidden disabled:opacity-60 max-h-24 transition-colors"
               />
 
               {isStreaming ? (
                 <button
                   type="button"
                   onClick={stopStreaming}
-                  className="px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] bg-[#3c1518] border border-[#9e2a2b]/80 text-gallery-ivory hover:bg-[#9e2a2b]/50 transition-colors shrink-0 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                  className="px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] bg-[#3c1518]/75 backdrop-blur-xs border border-[#9e2a2b]/80 rounded-[1px] text-gallery-ivory hover:bg-[#9e2a2b]/55 transition-colors shrink-0 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
                 >
                   Stop
                 </button>
@@ -524,14 +540,14 @@ export function PortfolioConcierge() {
                   type="submit"
                   disabled={!input.trim()}
                   aria-label="Send message"
-                  className="px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] bg-gallery-gold/20 hover:bg-gallery-gold/35 disabled:opacity-40 disabled:pointer-events-none border border-gallery-gold/45 text-gallery-ivory transition-colors shrink-0 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                  className="gallery-btn-primary rounded-[1px] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] disabled:opacity-40 disabled:pointer-events-none shrink-0 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
                 >
-                  Send
+                  <span>Send</span>
                 </button>
               )}
             </div>
 
-            <div className="flex items-center justify-between text-[9px] font-mono text-gallery-stone/60">
+            <div className="flex items-center justify-between text-[9px] font-mono text-gallery-stone/70 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
               <span>Grounded on portfolio data · Groq AI</span>
               {input.length > MAX_INPUT_CHARS - 120 && (
                 <span>
