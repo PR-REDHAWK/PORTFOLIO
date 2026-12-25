@@ -1,14 +1,142 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { exhibitionChapters } from "@/data/exhibition";
-import { skillsInventory, currentlyExploring, TechStatus } from "@/data/skills";
+import {
+  skillsInventory,
+  currentlyExploring,
+  TechCategory,
+  TechItem,
+  TechStatus,
+} from "@/data/skills";
+import { projectsData } from "@/data/projects";
 import { TechIcon } from "@/components/skills/TechIcon";
 import { Reveal } from "@/components/ui/Reveal";
+
+interface AnchorRect {
+  top: number;
+  bottom: number;
+  left: number;
+  width: number;
+  viewportWidth: number;
+  viewportHeight: number;
+}
+
+interface ActiveSkillCard {
+  key: string;
+  categoryId: string;
+  name: string;
+  categoryLabel: string;
+  status: TechStatus;
+  projectAssociation?: string;
+  summary: string;
+  hasIcon: boolean;
+  anchorRect: AnchorRect;
+}
+
+const PROJECT_SLUGS_BY_TITLE = new Map(
+  projectsData.map((project) => [project.title.toLowerCase(), project.slug])
+);
+
+const STATUS_BADGE: Record<TechStatus, { label: string; glyph: string }> = {
+  demonstrated: { label: "Project Proven", glyph: "◆" },
+  applied: { label: "Applied & Studied", glyph: "◇" },
+  exploring: { label: "Active Study", glyph: "○" },
+};
+
+function getLinkedProjects(projectAssociation?: string): Array<{
+  label: string;
+  slug: string | null;
+}> {
+  if (!projectAssociation) return [];
+  return projectAssociation
+    .split("·")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((label) => ({
+      label,
+      slug: PROJECT_SLUGS_BY_TITLE.get(label.toLowerCase()) ?? null,
+    }));
+}
 
 export function WorkshopSection() {
   const chapter = exhibitionChapters[2];
   const [selectedFilter, setSelectedFilter] = useState<"all" | TechStatus>("all");
+  const [activeSkill, setActiveSkill] = useState<ActiveSkillCard | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const cancelCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleClose = useCallback(() => {
+    cancelCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setActiveSkill(null);
+    }, 140);
+  }, [cancelCloseTimer]);
+
+  const openSkillCard = useCallback(
+    (
+      el: HTMLElement,
+      payload: Omit<ActiveSkillCard, "anchorRect">
+    ) => {
+      cancelCloseTimer();
+      const rect = el.getBoundingClientRect();
+      setActiveSkill({
+        ...payload,
+        anchorRect: {
+          top: rect.top,
+          bottom: rect.bottom,
+          left: rect.left,
+          width: rect.width,
+          viewportWidth: window.innerWidth,
+          viewportHeight: window.innerHeight,
+        },
+      });
+    },
+    [cancelCloseTimer]
+  );
+
+  // Dismiss floating hover card on scroll, Escape, or outside click
+  useEffect(() => {
+    if (!activeSkill) return;
+
+    const handleDismiss = () => setActiveSkill(null);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveSkill(null);
+    };
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (
+        target.closest("[data-workshop-chip]") ||
+        target.closest("[data-workshop-hovercard]")
+      ) {
+        return;
+      }
+      setActiveSkill(null);
+    };
+
+    window.addEventListener("scroll", handleDismiss, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      window.removeEventListener("scroll", handleDismiss);
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [activeSkill]);
+
+  useEffect(() => {
+    return () => cancelCloseTimer();
+  }, [cancelCloseTimer]);
 
   const filteredCategories = skillsInventory
     .map((category) => ({
@@ -21,9 +149,100 @@ export function WorkshopSection() {
 
   const primaryCategories = filteredCategories.filter((c) => c.id !== "ai-ml");
   const aiMlCategory = filteredCategories.find((c) => c.id === "ai-ml");
+  const hasSpotlight = activeSkill !== null;
+
+  const getChipHandlers = (
+    payload: Omit<ActiveSkillCard, "anchorRect">,
+    isActive: boolean
+  ) => ({
+    onMouseEnter: (e: React.MouseEvent<HTMLButtonElement>) =>
+      openSkillCard(e.currentTarget, payload),
+    onMouseLeave: scheduleClose,
+    onFocus: (e: React.FocusEvent<HTMLButtonElement>) =>
+      openSkillCard(e.currentTarget, payload),
+    onBlur: scheduleClose,
+    onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
+      if (isActive) {
+        setActiveSkill(null);
+      } else {
+        openSkillCard(e.currentTarget, payload);
+      }
+    },
+  });
+
+  const renderTechChip = (category: TechCategory, tech: TechItem) => {
+    const isShipped = tech.status === "demonstrated";
+    const skillKey = `${category.id}:${tech.name}`;
+    const isActive = activeSkill?.key === skillKey;
+    const isDimmed = hasSpotlight && !isActive;
+
+    return (
+      <button
+        key={tech.name}
+        type="button"
+        data-workshop-chip
+        aria-expanded={isActive}
+        {...getChipHandlers(
+          {
+            key: skillKey,
+            categoryId: category.id,
+            name: tech.name,
+            categoryLabel: `${category.roman} · ${category.title}`,
+            status: tech.status,
+            projectAssociation: tech.projectAssociation,
+            summary: tech.summary,
+            hasIcon: true,
+          },
+          isActive
+        )}
+        className={`gallery-btn-wipe group inline-flex items-center gap-2 px-3 py-1.5 border rounded-[1px] cursor-pointer transition-all duration-250 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#cca766] ${
+          isActive
+            ? "opacity-100 scale-[1.03] border-[#cca766]/90 bg-[#1a150f]/80 shadow-[0_0_24px_rgba(204,167,102,0.28)] text-[#f4eee3]"
+            : isDimmed
+            ? "opacity-30 saturate-50 scale-[0.98] bg-[#120e0a]/45 border-[#cca766]/20 text-[#e5dbc6]"
+            : isShipped
+            ? "bg-[#120e0a]/62 border-[#cca766]/35 text-[#f4eee3]"
+            : "bg-[#120e0a]/42 border-[#e5dbc6]/22 text-[#e5dbc6]"
+        }`}
+      >
+        <span className="text-[#e5dbc6]/85 group-hover:text-[#cca766] transition-colors shrink-0">
+          <TechIcon name={tech.name} className="w-4 h-4" />
+        </span>
+        <span className="font-sans text-xs sm:text-[13px] font-normal tracking-wide">
+          {tech.name}
+        </span>
+        {isShipped && (
+          <span
+            className="text-[8px] text-[#cca766] leading-none"
+            aria-label="Project proven"
+          >
+            ◆
+          </span>
+        )}
+      </button>
+    );
+  };
+
+  // Compute viewport-safe position for the Hover Card
+  const cardWidth = activeSkill
+    ? Math.min(308, activeSkill.anchorRect.viewportWidth - 32)
+    : 308;
+  const placeBelow = activeSkill ? activeSkill.anchorRect.top < 210 : false;
+  const cardLeft = activeSkill
+    ? Math.min(
+        Math.max(
+          activeSkill.anchorRect.left +
+            activeSkill.anchorRect.width / 2 -
+            cardWidth / 2,
+          16
+        ),
+        activeSkill.anchorRect.viewportWidth - cardWidth - 16
+      )
+    : 16;
 
   return (
     <section
+      ref={sectionRef}
       id={chapter.id}
       data-exhibition-index={chapter.index}
       aria-labelledby="workshop-heading"
@@ -113,71 +332,46 @@ export function WorkshopSection() {
 
         {/* Frameless 3x2 Architectural Colonnade (Exhibits I–VI) */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-8 items-start">
-          {primaryCategories.map((category, idx) => (
-            <Reveal key={category.id} delayMs={60 + idx * 45}>
-              <article className="relative py-5 border-t border-[#cca766]/35 flex flex-col justify-between gap-4">
-                <div
-                  className="absolute -inset-3 pointer-events-none"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse at 50% 45%, rgba(14, 11, 8, 0.72) 0%, rgba(14, 11, 8, 0.42) 60%, transparent 92%)",
-                  }}
-                  aria-hidden="true"
-                />
+          {primaryCategories.map((category, idx) => {
+            const isCategoryFocused = activeSkill?.categoryId === category.id;
+            return (
+              <Reveal key={category.id} delayMs={60 + idx * 45}>
+                <article
+                  className={`relative py-5 border-t border-[#cca766]/35 flex flex-col justify-between gap-4 transition-opacity duration-250 ${
+                    hasSpotlight && !isCategoryFocused ? "opacity-65" : "opacity-100"
+                  }`}
+                >
+                  <div
+                    className="absolute -inset-3 pointer-events-none"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse at 50% 45%, rgba(14, 11, 8, 0.72) 0%, rgba(14, 11, 8, 0.42) 60%, transparent 92%)",
+                    }}
+                    aria-hidden="true"
+                  />
 
-                <div className="relative z-10 space-y-3.5">
-                  <h3 className="font-serif text-xl sm:text-[23px] font-semibold text-[#f4eee3] tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#cca766] mr-2.5 align-middle">
-                      {category.roman}
-                    </span>
-                    {category.title}
-                  </h3>
+                  <div className="relative z-10 space-y-3.5">
+                    <h3 className="font-serif text-xl sm:text-[23px] font-semibold text-[#f4eee3] tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#cca766] mr-2.5 align-middle">
+                        {category.roman}
+                      </span>
+                      {category.title}
+                    </h3>
 
-                  <div className="flex flex-wrap gap-2">
-                    {category.items.map((tech) => {
-                      const isShipped = tech.status === "demonstrated";
-                      return (
-                        <div
-                          key={tech.name}
-                          title={
-                            tech.projectAssociation
-                              ? `Used in: ${tech.projectAssociation}`
-                              : isShipped
-                              ? "Used in shipped projects"
-                              : "Applied through coursework and study"
-                          }
-                          className={`group inline-flex items-center gap-2 px-3 py-1.5 border backdrop-blur-[2px] transition-colors duration-200 ${
-                            isShipped
-                              ? "bg-[#120e0a]/62 border-[#cca766]/35 hover:border-[#cca766]/75 text-[#f4eee3]"
-                              : "bg-[#120e0a]/42 border-[#e5dbc6]/22 hover:border-[#e5dbc6]/50 text-[#e5dbc6]"
-                          }`}
-                        >
-                          <span className="text-[#e5dbc6]/80 group-hover:text-[#cca766] transition-colors shrink-0">
-                            <TechIcon name={tech.name} className="w-4 h-4" />
-                          </span>
-                          <span className="font-sans text-xs sm:text-[13px] font-normal tracking-wide">
-                            {tech.name}
-                          </span>
-                          {isShipped && (
-                            <span
-                              className="text-[8px] text-[#cca766] leading-none"
-                              aria-label="Project proven"
-                            >
-                              ◆
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
+                    <div className="flex flex-wrap gap-2">
+                      {category.items.map((tech) =>
+                        renderTechChip(category, tech)
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <p className="relative z-10 text-xs text-[#dfd5c2]/85 font-light leading-snug drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
-                  {category.caption}
-                </p>
-              </article>
-            </Reveal>
-          ))}
+                  <p className="relative z-10 text-xs text-[#dfd5c2]/85 font-light leading-snug drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+                    {category.caption}
+                  </p>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
         {/* Bottom Blended Row: Applied AI/ML + Currently Exploring + Plate III */}
@@ -186,7 +380,13 @@ export function WorkshopSection() {
           {aiMlCategory && (
             <div className="lg:col-span-5">
               <Reveal delayMs={120}>
-                <article className="relative py-5 border-t border-[#cca766]/35 space-y-3.5">
+                <article
+                  className={`relative py-5 border-t border-[#cca766]/35 space-y-3.5 transition-opacity duration-250 ${
+                    hasSpotlight && activeSkill?.categoryId !== aiMlCategory.id
+                      ? "opacity-65"
+                      : "opacity-100"
+                  }`}
+                >
                   <div
                     className="absolute -inset-3 pointer-events-none"
                     style={{
@@ -205,27 +405,9 @@ export function WorkshopSection() {
                     </h3>
 
                     <div className="flex flex-wrap gap-2">
-                      {aiMlCategory.items.map((tech) => (
-                        <div
-                          key={tech.name}
-                          title={
-                            tech.projectAssociation
-                              ? `Used in: ${tech.projectAssociation}`
-                              : undefined
-                          }
-                          className="group inline-flex items-center gap-2 px-3 py-1.5 bg-[#120e0a]/62 backdrop-blur-[2px] border border-[#cca766]/35 hover:border-[#cca766]/75 text-[#f4eee3] transition-colors"
-                        >
-                          <span className="text-[#e5dbc6]/80 group-hover:text-[#cca766] transition-colors shrink-0">
-                            <TechIcon name={tech.name} className="w-4 h-4" />
-                          </span>
-                          <span className="font-sans text-xs sm:text-[13px]">
-                            {tech.name}
-                          </span>
-                          <span className="text-[8px] text-[#cca766] leading-none">
-                            ◆
-                          </span>
-                        </div>
-                      ))}
+                      {aiMlCategory.items.map((tech) =>
+                        renderTechChip(aiMlCategory, tech)
+                      )}
                     </div>
 
                     <p className="text-xs text-[#dfd5c2]/85 font-light drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
@@ -240,7 +422,13 @@ export function WorkshopSection() {
           {/* Currently Exploring Study Bench (4 cols) */}
           <div className={aiMlCategory ? "lg:col-span-4" : "lg:col-span-9"}>
             <Reveal delayMs={160}>
-              <div className="relative py-5 border-t border-[#cca766]/30 space-y-3.5">
+              <div
+                className={`relative py-5 border-t border-[#cca766]/30 space-y-3.5 transition-opacity duration-250 ${
+                  hasSpotlight && activeSkill?.categoryId !== "exploring"
+                    ? "opacity-65"
+                    : "opacity-100"
+                }`}
+              >
                 <div
                   className="absolute -inset-3 pointer-events-none"
                   style={{
@@ -264,18 +452,45 @@ export function WorkshopSection() {
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-                    {currentlyExploring.map((item) => (
-                      <span
-                        key={item.name}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#cca766]/25 bg-[#120e0a]/50 backdrop-blur-[2px] text-xs text-[#efe7d8] font-light"
-                      >
-                        <span className="font-mono text-[9px] uppercase tracking-wider text-[#cca766]">
-                          {item.area}
-                        </span>
-                        <span className="text-[#cca766]/45">·</span>
-                        <span>{item.name}</span>
-                      </span>
-                    ))}
+                    {currentlyExploring.map((item) => {
+                      const skillKey = `exploring:${item.name}`;
+                      const isActive = activeSkill?.key === skillKey;
+                      const isDimmed = hasSpotlight && !isActive;
+
+                      return (
+                        <button
+                          key={item.name}
+                          type="button"
+                          data-workshop-chip
+                          aria-expanded={isActive}
+                          {...getChipHandlers(
+                            {
+                              key: skillKey,
+                              categoryId: "exploring",
+                              name: item.name,
+                              categoryLabel: `Ongoing Study · ${item.area}`,
+                              status: "exploring",
+                              summary: item.summary,
+                              hasIcon: item.name.startsWith("Docker"),
+                            },
+                            isActive
+                          )}
+                          className={`gallery-btn-wipe inline-flex items-center gap-1.5 px-2.5 py-1 border rounded-[1px] text-xs font-light cursor-pointer transition-all duration-250 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#cca766] ${
+                            isActive
+                              ? "opacity-100 scale-[1.03] border-[#cca766]/90 bg-[#1a150f]/80 text-[#fffaf0] shadow-[0_0_20px_rgba(204,167,102,0.24)]"
+                              : isDimmed
+                              ? "opacity-30 saturate-50 scale-[0.98] border-[#cca766]/15 bg-[#120e0a]/35 text-[#efe7d8]"
+                              : "border-[#cca766]/25 bg-[#120e0a]/50 text-[#efe7d8]"
+                          }`}
+                        >
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-[#cca766]">
+                            {item.area}
+                          </span>
+                          <span className="text-[#cca766]/45">·</span>
+                          <span>{item.name}</span>
+                        </button>
+                      );
+                    })}
                   </div>
 
                   <p className="text-xs text-[#dfd5c2]/80 font-light drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
@@ -289,7 +504,11 @@ export function WorkshopSection() {
           {/* Plate III Plaque (3 cols) */}
           <div className="lg:col-span-3 flex items-end lg:justify-end pt-4">
             <Reveal delayMs={200} className="w-full lg:w-auto">
-              <div className="flex items-center justify-between lg:flex-col lg:items-end lg:text-right gap-1.5 px-4 py-3 bg-[#120e0a]/55 backdrop-blur-xs border border-[#cca766]/25">
+              <div
+                className={`flex items-center justify-between lg:flex-col lg:items-end lg:text-right gap-1.5 px-4 py-3 bg-[#120e0a]/55 backdrop-blur-xs border border-[#cca766]/25 transition-opacity duration-250 ${
+                  hasSpotlight ? "opacity-55" : "opacity-100"
+                }`}
+              >
                 <div>
                   <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-[#cca766]">
                     Plate {chapter.roman} · {chapter.painting.year}
@@ -306,6 +525,115 @@ export function WorkshopSection() {
           </div>
         </div>
       </div>
+
+      {/* Rich Floating Hover Card for Active Skill */}
+      {activeSkill && (
+        <div
+          key={activeSkill.key}
+          data-workshop-hovercard
+          role="tooltip"
+          onMouseEnter={cancelCloseTimer}
+          onMouseLeave={scheduleClose}
+          style={{
+            width: `${cardWidth}px`,
+            left: `${cardLeft}px`,
+            ...(placeBelow
+              ? { top: `${activeSkill.anchorRect.bottom + 10}px` }
+              : {
+                  bottom: `${
+                    activeSkill.anchorRect.viewportHeight -
+                    activeSkill.anchorRect.top +
+                    10
+                  }px`,
+                }),
+            background:
+              "linear-gradient(155deg, rgba(22, 18, 13, 0.78) 0%, rgba(12, 10, 8, 0.86) 60%, rgba(22, 17, 11, 0.76) 100%)",
+            boxShadow:
+              "0 20px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(204, 167, 102, 0.28)",
+          }}
+          className="folio-transition fixed z-50 p-4 backdrop-blur-xl border border-[#cca766]/45 rounded-[1px] space-y-3"
+        >
+          {/* Opposite-corner brass reticle ticks */}
+          <span
+            className="pointer-events-none absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-[#cca766]/90"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-[#cca766]/90"
+            aria-hidden="true"
+          />
+
+          {/* Meta Header */}
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#cca766]/20">
+            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#cca766] truncate">
+              {activeSkill.categoryLabel}
+            </span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] px-2 py-0.5 border border-[#cca766]/35 bg-[#cca766]/12 text-[#f4eee3] shrink-0 inline-flex items-center gap-1">
+              <span className="text-[#cca766] text-[8px]" aria-hidden="true">
+                {STATUS_BADGE[activeSkill.status].glyph}
+              </span>
+              {STATUS_BADGE[activeSkill.status].label}
+            </span>
+          </div>
+
+          {/* Title + Icon */}
+          <div className="flex items-center gap-2.5">
+            {activeSkill.hasIcon && (
+              <span className="p-1.5 border border-[#cca766]/30 bg-[#120e0a]/60 text-[#cca766] shrink-0">
+                <TechIcon
+                  name={
+                    activeSkill.name.startsWith("Docker")
+                      ? "Docker"
+                      : activeSkill.name
+                  }
+                  className="w-4 h-4"
+                />
+              </span>
+            )}
+            <h4 className="font-serif text-xl font-semibold text-[#f4eee3] leading-tight">
+              {activeSkill.name}
+            </h4>
+          </div>
+
+          {/* Concise Definition / Usage */}
+          <p className="text-xs text-[#e8dfd0]/95 font-light leading-relaxed">
+            {activeSkill.summary}
+          </p>
+
+          {/* Linked Project Case Studies */}
+          {activeSkill.projectAssociation && (
+            <div className="pt-2 border-t border-[#cca766]/18 space-y-1.5">
+              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#cca766]/90 block">
+                Shipped &amp; Applied In
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {getLinkedProjects(activeSkill.projectAssociation).map(
+                  (proj) =>
+                    proj.slug ? (
+                      <Link
+                        key={proj.label}
+                        href={`/projects/${proj.slug}`}
+                        className="gallery-btn-wipe inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 border border-[#cca766]/40 bg-[#120e0a]/55 text-[#f4eee3] rounded-[1px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#cca766]"
+                      >
+                        <span>{proj.label}</span>
+                        <span className="text-[#cca766]" aria-hidden="true">
+                          →
+                        </span>
+                      </Link>
+                    ) : (
+                      <span
+                        key={proj.label}
+                        className="font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 border border-[#cca766]/25 bg-[#120e0a]/45 text-[#dfd5c2]"
+                      >
+                        {proj.label}
+                      </span>
+                    )
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }
