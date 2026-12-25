@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import { ExhibitionProvider } from "@/components/exhibition/ExhibitionContext";
+import { PortfolioConcierge } from "@/components/chat/PortfolioConcierge";
 import "./globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -54,7 +55,10 @@ export default function RootLayout({
       className={`${cormorantGaramond.variable} ${geistSans.variable} ${geistMono.variable} dark`}
     >
       <body className="min-h-screen bg-background text-text-primary antialiased flex flex-col selection:bg-gallery-gold/30 selection:text-gallery-ivory">
-        <ExhibitionProvider>{children}</ExhibitionProvider>
+        <ExhibitionProvider>
+          {children}
+          <PortfolioConcierge />
+        </ExhibitionProvider>
       </body>
     </html>
   );
