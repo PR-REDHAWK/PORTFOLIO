@@ -437,10 +437,10 @@ export function DiscoverySection() {
                 role="tab"
                 aria-selected={focusedIndex === null}
                 onClick={() => setFocusedIndex(null)}
-                className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2.5 -mb-[11px] transition-colors cursor-pointer border-b-2 inline-flex items-center gap-1.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] ${
+                className={`gallery-btn-wipe font-mono text-[11px] uppercase tracking-[0.16em] px-2.5 pt-1.5 pb-2.5 -mb-[11px] rounded-t-[1px] cursor-pointer border-b-2 inline-flex items-center gap-1.5 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] ${
                   focusedIndex === null
                     ? "text-[#f5efe3] border-[#d3ac64]"
-                    : "text-[#e6dcc8]/75 border-transparent hover:text-[#f5efe3]"
+                    : "text-[#e6dcc8]/75 border-transparent"
                 }`}
               >
                 {focusedIndex === null && (
@@ -460,10 +460,10 @@ export function DiscoverySection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setFocusedIndex(idx)}
-                    className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2.5 -mb-[11px] transition-colors cursor-pointer border-b-2 inline-flex items-center gap-1.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] ${
+                    className={`gallery-btn-wipe font-mono text-[11px] uppercase tracking-[0.16em] px-2.5 pt-1.5 pb-2.5 -mb-[11px] rounded-t-[1px] cursor-pointer border-b-2 inline-flex items-center gap-1.5 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64] ${
                       isActive
                         ? "text-[#f5efe3] border-[#d3ac64]"
-                        : "text-[#e6dcc8]/75 border-transparent hover:text-[#f5efe3]"
+                        : "text-[#e6dcc8]/75 border-transparent"
                     }`}
                   >
                     {isActive && (
@@ -511,9 +511,9 @@ export function DiscoverySection() {
               <button
                 type="button"
                 onClick={() => setFocusedIndex(null)}
-                className="text-[#d3ac64] hover:text-[#f5efe3] transition-colors cursor-pointer drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]"
+                className="gallery-btn-secondary px-4 py-2 rounded-[1px] text-[#d3ac64] cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#d3ac64]"
               >
-                View Complete Sequence
+                <span>View Complete Sequence</span>
               </button>
               <button
                 type="button"

@@ -346,7 +346,7 @@ export function PortfolioConcierge() {
             Ask AI
           </span>
           <span
-            className="w-1.5 h-1.5 rounded-full bg-gallery-gold/90 animate-pulse"
+            className="concierge-pulse-dot w-1.5 h-1.5 rounded-full bg-gallery-gold/90 animate-pulse"
             aria-hidden="true"
           />
         </button>
@@ -403,9 +403,9 @@ export function PortfolioConcierge() {
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="font-mono text-[10px] uppercase tracking-[0.14em] px-2 py-1 text-gallery-stone hover:text-gallery-gold bg-[#0e0c09]/35 hover:bg-gallery-gold/12 border border-gallery-gold/22 hover:border-gallery-gold/50 rounded-[1px] transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                  className="gallery-btn-wipe font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 text-gallery-stone bg-[#0e0c09]/35 border border-gallery-gold/22 rounded-[1px] cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
                 >
-                  Clear
+                  <span>Clear</span>
                 </button>
               )}
               <button
@@ -415,7 +415,7 @@ export function PortfolioConcierge() {
                   triggerRef.current?.focus();
                 }}
                 aria-label="Close AI concierge"
-                className="w-7 h-7 flex items-center justify-center text-gallery-stone hover:text-gallery-ivory bg-[#0e0c09]/35 hover:bg-gallery-gold/12 border border-gallery-gold/22 hover:border-gallery-gold/50 rounded-[1px] transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                className="gallery-btn-wipe w-7 h-7 flex items-center justify-center text-gallery-stone bg-[#0e0c09]/35 border border-gallery-gold/22 rounded-[1px] cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
               >
                 <span className="text-sm leading-none" aria-hidden="true">
                   ✕
@@ -445,7 +445,7 @@ export function PortfolioConcierge() {
                         key={prompt}
                         type="button"
                         onClick={() => void sendMessage(prompt)}
-                        className="text-left px-3 py-2 text-xs text-gallery-parchment/95 hover:text-gallery-ivory bg-[#100d09]/35 hover:bg-gallery-gold/15 backdrop-blur-xs border border-gallery-gold/22 hover:border-gallery-gold/55 rounded-[1px] transition-colors flex items-center justify-between gap-2 cursor-pointer drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                        className="gallery-btn-wipe text-left px-3 py-2 text-xs text-gallery-parchment/95 bg-[#100d09]/35 border border-gallery-gold/22 rounded-[1px] flex items-center justify-between gap-2 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
                       >
                         <span>{prompt}</span>
                         <span className="text-gallery-gold text-[10px] shrink-0" aria-hidden="true">
@@ -531,9 +531,9 @@ export function PortfolioConcierge() {
                 <button
                   type="button"
                   onClick={stopStreaming}
-                  className="px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] bg-[#3c1518]/75 backdrop-blur-xs border border-[#9e2a2b]/80 rounded-[1px] text-gallery-ivory hover:bg-[#9e2a2b]/55 transition-colors shrink-0 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                  className="gallery-btn-wipe gallery-btn-crimson px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] bg-[#3c1518]/75 border border-[#9e2a2b]/80 rounded-[1px] text-gallery-ivory shrink-0 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
                 >
-                  Stop
+                  <span>Stop</span>
                 </button>
               ) : (
                 <button

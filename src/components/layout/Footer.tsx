@@ -85,7 +85,7 @@ export function Footer() {
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Return to top of exhibition"
-                className="text-gallery-gold hover:text-gallery-ivory transition-colors pt-2 inline-flex items-center sm:justify-end gap-1.5 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
+                className="gallery-btn-secondary mt-1 px-3.5 py-2 rounded-[1px] text-gallery-gold sm:self-end inline-flex items-center sm:justify-end gap-1.5 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
               >
                 <span>Return to Entrance</span>
                 <span aria-hidden="true">↑</span>

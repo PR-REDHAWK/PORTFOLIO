@@ -150,12 +150,12 @@ export function BeginningSection() {
             type="button"
             onClick={() => scrollToChapter("explorer")}
             aria-label="Scroll to Chapter 02 — The Explorer"
-            className="hidden sm:flex flex-col items-center gap-2 group cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold p-1"
+            className="hidden sm:flex flex-col items-center gap-2 group gallery-btn-wipe rounded-[1px] px-2.5 py-2 cursor-pointer focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold"
           >
-            <span className="font-mono text-[9px] tracking-[0.25em] uppercase text-gallery-stone/80 group-hover:text-gallery-gold transition-colors">
+            <span className="font-mono text-[9px] tracking-[0.25em] uppercase text-gallery-stone/80 group-hover:text-gallery-ivory transition-colors">
               Enter
             </span>
-            <span className="w-px h-8 bg-gradient-to-b from-gallery-gold/80 to-transparent group-hover:h-10 transition-all duration-300" />
+            <span className="w-px h-8 bg-gradient-to-b from-gallery-gold/80 group-hover:from-gallery-ivory to-transparent group-hover:h-10 transition-all duration-300" />
           </button>
         </div>
       </div>

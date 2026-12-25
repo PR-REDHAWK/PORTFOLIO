@@ -204,7 +204,7 @@ export function Header() {
             aria-label={
               mobileMenuOpen ? "Close exhibition menu" : "Open exhibition menu"
             }
-            className="p-2 -mr-2 text-gallery-ivory hover:text-gallery-gold transition-colors focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold rounded-xs"
+            className="gallery-btn-wipe p-2 -mr-2 text-gallery-ivory border border-gallery-gold/25 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-gallery-gold rounded-[1px] cursor-pointer"
           >
             <div className="w-5 h-4 flex flex-col justify-between relative">
               <span

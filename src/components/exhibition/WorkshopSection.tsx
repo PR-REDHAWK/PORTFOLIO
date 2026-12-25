@@ -92,10 +92,10 @@ export function WorkshopSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedFilter(tab.id)}
-                    className={`font-mono text-[11px] uppercase tracking-[0.16em] pb-2.5 -mb-[11px] transition-all cursor-pointer border-b-2 inline-flex items-center gap-1.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#cca766] ${
+                    className={`gallery-btn-wipe font-mono text-[11px] uppercase tracking-[0.16em] px-2.5 pt-1.5 pb-2.5 -mb-[11px] rounded-t-[1px] cursor-pointer border-b-2 inline-flex items-center gap-1.5 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-[#cca766] ${
                       isActive
                         ? "text-[#f4eee3] border-[#cca766]"
-                        : "text-[#e5dbc6]/75 border-transparent hover:text-[#f4eee3]"
+                        : "text-[#e5dbc6]/75 border-transparent"
                     }`}
                   >
                     {isActive && (
